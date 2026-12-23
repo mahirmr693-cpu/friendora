@@ -4,287 +4,138 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Friendora - Social Network</title>
-
+<title>Friendora - Social World</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f0f2f5;
-  color: #222;
-}
-
-header {
-  background: #1877f2;
-  color: white;
-  padding: 15px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: sticky;
-  top: 0;
-}
-
-.logo {
-  font-size: 25px;
-  font-weight: bold;
-}
-
-.search {
-  padding: 10px;
-  border-radius: 20px;
-  border: none;
-  width: 35%;
-}
-
-nav {
-  display: flex;
-  justify-content: space-around;
-  background: white;
-  padding: 15px;
-  box-shadow: 0 2px 5px #ddd;
-}
-
-nav button {
-  border: none;
-  background: none;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-.container {
-  max-width: 600px;
-  margin: 20px auto;
-  padding: 10px;
-}
-
-.card {
-  background: white;
-  border-radius: 12px;
-  padding: 15px;
-  margin-bottom: 20px;
-  box-shadow: 0 2px 6px #ddd;
-}
-
-textarea {
-  width: 100%;
-  padding: 12px;
-  border-radius: 10px;
-  border: 1px solid #ddd;
-  resize: vertical;
-}
-
-button {
-  cursor: pointer;
-}
-
-.post-btn {
-  background: #1877f2;
-  color: white;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 8px;
-  margin-top: 10px;
-}
-
-.post {
-  background: white;
-  padding: 15px;
-  border-radius: 12px;
-  margin-bottom: 20px;
-}
-
-.post img {
-  width: 100%;
-  border-radius: 10px;
-  margin-top: 10px;
-}
-
-.post-actions {
-  display: flex;
-  justify-content: space-around;
-  margin-top: 15px;
-  padding-top: 10px;
-  border-top: 1px solid #eee;
-}
-
-.post-actions button {
-  background: none;
-  border: none;
-  padding: 8px;
-  font-size: 16px;
-}
-
-#profile {
-  display: none;
-}
-
-@media(max-width:600px) {
-  .search {
-    width: 40%;
-  }
-  .container {
-    margin: 10px;
-  }
-  nav button {
-    font-size: 13px;
-  }
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f3f8;color:#222}
+header{background:#fff;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px #ddd;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:bold;color:#6654ed}
+input{padding:12px;border:1px solid #ddd;border-radius:25px;outline:none}
+nav{display:flex;gap:18px}
+nav a{color:#555;text-decoration:none;font-size:14px}
+main{max-width:950px;margin:25px auto;padding:0 12px}
+.card{background:white;border-radius:15px;padding:17px;margin-bottom:18px;box-shadow:0 2px 8px #ddd}
+.stories{display:flex;gap:12px;overflow-x:auto}
+.story{min-width:75px;text-align:center}
+.circle{width:65px;height:65px;border-radius:50%;background:linear-gradient(45deg,#ff8a00,#e52e71,#6654ed);padding:4px;margin:auto}
+.circle div{background:#fff;border-radius:50%;height:100%;display:grid;place-items:center;font-size:25px}
+button{border:0;background:#6654ed;color:white;padding:11px 16px;border-radius:20px;cursor:pointer}
+.actions{display:flex;justify-content:space-around;margin-top:15px}
+.actions button{background:#f1f0ff;color:#6654ed}
+.post-image{width:100%;max-height:400px;object-fit:cover;border-radius:12px;margin-top:12px}
+.video{background:#151515;color:white;border-radius:12px;padding:70px 10px;text-align:center;font-size:22px}
+textarea{width:100%;border:1px solid #ddd;border-radius:12px;padding:12px;resize:vertical}
+.profile{text-align:center}
+.avatar{font-size:55px}
+#feed{margin-top:20px}
+@media(max-width:600px){header{padding:12px;flex-wrap:wrap;gap:12px}nav{width:100%;justify-content:space-around}nav a{font-size:12px}main{margin:12px auto}}
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">Friendora</div>
-  <input class="search" id="search"
-  placeholder="Search..." oninput="searchPosts()">
-  <div>🔔</div>
+<div class="logo">💜 Friendora</div>
+<input id="search" placeholder="Search Friendora..." oninput="searchPosts()">
+<nav>
+<a href="#home">🏠 Home</a>
+<a href="#videos">🎬 Videos</a>
+<a href="#profile">👤 Profile</a>
+</nav>
 </header>
 
-<nav>
-  <button onclick="showHome()">🏠 Home</button>
-  <button onclick="showProfile()">👤 Profile</button>
-  <button onclick="focusPost()">➕ Post</button>
-</nav>
-
-<div class="container">
-
-<div id="home">
+<main id="home">
 
 <div class="card">
-  <h3>Create a Post ✍️</h3>
-  <br>
-  <textarea id="postText"
-  placeholder="What's happening today?"></textarea>
-  <br>
-  <input id="postImage" placeholder="Image URL (optional)"
-  style="width:100%;padding:10px;margin-top:10px">
-  <br>
-  <button class="post-btn" onclick="createPost()">
-  Publish Post 🚀
-  </button>
+<h3>🌟 Stories</h3>
+<div class="stories">
+<div class="story"><div class="circle"><div>😀</div></div><small>Your Story</small></div>
+<div class="story"><div class="circle"><div>😎</div></div><small>Alex</small></div>
+<div class="story"><div class="circle"><div>😊</div></div><small>Sarah</small></div>
+<div class="story"><div class="circle"><div>🤩</div></div><small>David</small></div>
+<div class="story"><div class="circle"><div>🥳</div></div><small>Emma</small></div>
+</div>
 </div>
 
-<div id="feed"></div>
-
+<div class="card">
+<h3>✍️ Create a Post</h3>
+<textarea id="postText" rows="3" placeholder="What's happening today?"></textarea>
+<br><br>
+<button onclick="addPost()">Publish Post 🚀</button>
 </div>
 
-<div id="profile">
-  <div class="card">
-    <h2>👤 My Profile</h2>
-    <br>
-    <p>Welcome to Friendora!</p>
-    <p>Share your moments with friends.</p>
-  </div>
+<div id="feed">
+<div class="card post">
+<h3>👤 Friendora Official</h3>
+<p>Welcome to Friendora! Your social world starts here. 💜</p>
+<div class="actions">
+<button onclick="like(this)">❤️ Like 0</button>
+<button onclick="comment(this)">💬 Comment</button>
+<button onclick="sharePost(this)">↗ Share</button>
+</div>
+</div>
 </div>
 
-</div>
+<section id="videos" class="card">
+<h2>🎬 Video World</h2>
+<div class="video">▶️<br>Welcome to Friendora Videos</div>
+<p>Discover amazing videos and creators!</p>
+</section>
+
+<section id="profile" class="card profile">
+<div class="avatar">👤</div>
+<h2>My Profile</h2>
+<p>Welcome to your Friendora profile!</p>
+<button onclick="alert('Profile editing coming soon!')">Edit Profile</button>
+</section>
+
+</main>
 
 <script>
-let posts = [
- {
-  text: "Welcome to Friendora! 🌍",
-  image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700",
-  likes: 0
- },
- {
-  text: "Connect with friends and share your life! ❤️",
-  image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700",
-  likes: 0
- }
-];
-
-function renderPosts(list = posts) {
- const feed = document.getElementById("feed");
- feed.innerHTML = "";
-
- list.forEach((post, index) => {
-  const div = document.createElement("div");
-  div.className = "post";
-
-  const text = document.createElement("p");
-  text.textContent = post.text;
-  div.appendChild(text);
-
-  if(post.image) {
-   const img = document.createElement("img");
-   img.src = post.image;
-   div.appendChild(img);
-  }
-
-  const actions = document.createElement("div");
-  actions.className = "post-actions";
-
-  const like = document.createElement("button");
-  like.textContent = "❤️ Like " + post.likes;
-  like.onclick = () => {
-   post.likes++;
-   renderPosts();
-  };
-
-  const comment = document.createElement("button");
-  comment.textContent = "💬 Comment";
-  comment.onclick = () => {
-   const c = prompt("Write a comment:");
-   if(c) alert("Comment added: " + c);
-  };
-
-  actions.appendChild(like);
-  actions.appendChild(comment);
-  div.appendChild(actions);
-  feed.appendChild(div);
- });
+function addPost(){
+const input=document.getElementById('postText');
+const text=input.value.trim();
+if(!text){alert('Write something first!');return;}
+const post=document.createElement('div');
+post.className='card post';
+const heading=document.createElement('h3');
+heading.textContent='👤 Friendora User';
+const paragraph=document.createElement('p');
+paragraph.textContent=text;
+const actions=document.createElement('div');
+actions.className='actions';
+actions.innerHTML='<button onclick="like(this)">❤️ Like 0</button><button onclick="comment(this)">💬 Comment</button><button onclick="sharePost(this)">↗ Share</button>';
+post.append(heading,paragraph,actions);
+document.getElementById('feed').prepend(post);
+input.value='';
 }
-
-function createPost() {
- const text = document.getElementById("postText").value;
- const image = document.getElementById("postImage").value;
-
- if(!text.trim()) {
-  alert("Please write something!");
-  return;
- }
-
- posts.unshift({
-  text: text,
-  image: image,
-  likes: 0
- });
-
- document.getElementById("postText").value = "";
- document.getElementById("postImage").value = "";
-
- renderPosts();
+function like(button){
+let count=Number(button.dataset.count||0);
+count++;
+button.dataset.count=count;
+button.textContent='❤️ Like '+count;
 }
-
-function showHome() {
- document.getElementById("home").style.display = "block";
- document.getElementById("profile").style.display = "none";
+function comment(button){
+const value=prompt('Write your comment:');
+if(value){
+const p=document.createElement('p');
+p.textContent='💬 '+value;
+button.closest('.post').appendChild(p);
 }
-
-function showProfile() {
- document.getElementById("home").style.display = "none";
- document.getElementById("profile").style.display = "block";
 }
-
-function focusPost() {
- showHome();
- document.getElementById("postText").focus();
+function sharePost(button){
+const text=button.closest('.post').querySelector('p').textContent;
+if(navigator.share){
+navigator.share({title:'Friendora',text:text}).catch(()=>{});
+}else if(navigator.clipboard){
+navigator.clipboard.writeText(text).then(()=>alert('Copied!'));
+}else{alert('Sharing is not supported here.');}
 }
-
-function searchPosts() {
- const query = document.getElementById("search").value.toLowerCase();
- renderPosts(posts.filter(p => p.text.toLowerCase().includes(query)));
+function searchPosts(){
+const query=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.post').forEach(post=>{
+post.style.display=post.innerText.toLowerCase().includes(query)?'block':'none';
+});
 }
-
-renderPosts();
 </script>
-
 </body>
 </html>
