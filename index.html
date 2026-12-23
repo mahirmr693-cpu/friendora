@@ -5,32 +5,44 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Friendora - Social World</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f1f3f8;color:#222}
-header{background:#fff;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px #ddd;position:sticky;top:0;z-index:5}
+header{background:white;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px #ddd;position:sticky;top:0;z-index:5}
 .logo{font-size:25px;font-weight:bold;color:#6654ed}
-input{padding:12px;border:1px solid #ddd;border-radius:25px;outline:none}
+input{padding:12px;border:1px solid #ddd;border-radius:12px;outline:none;width:100%;margin:5px 0}
 nav{display:flex;gap:18px}
 nav a{color:#555;text-decoration:none;font-size:14px}
 main{max-width:950px;margin:25px auto;padding:0 12px}
 .card{background:white;border-radius:15px;padding:17px;margin-bottom:18px;box-shadow:0 2px 8px #ddd}
+button{border:0;background:#6654ed;color:white;padding:11px 16px;border-radius:20px;cursor:pointer;margin:4px}
+button:hover{opacity:.85}
+textarea{width:100%;border:1px solid #ddd;border-radius:12px;padding:12px;resize:vertical}
 .stories{display:flex;gap:12px;overflow-x:auto}
 .story{min-width:75px;text-align:center}
 .circle{width:65px;height:65px;border-radius:50%;background:linear-gradient(45deg,#ff8a00,#e52e71,#6654ed);padding:4px;margin:auto}
-.circle div{background:#fff;border-radius:50%;height:100%;display:grid;place-items:center;font-size:25px}
-button{border:0;background:#6654ed;color:white;padding:11px 16px;border-radius:20px;cursor:pointer}
+.circle div{background:white;border-radius:50%;height:100%;display:grid;place-items:center;font-size:25px}
 .actions{display:flex;justify-content:space-around;margin-top:15px}
 .actions button{background:#f1f0ff;color:#6654ed}
-.post-image{width:100%;max-height:400px;object-fit:cover;border-radius:12px;margin-top:12px}
 .video{background:#151515;color:white;border-radius:12px;padding:70px 10px;text-align:center;font-size:22px}
-textarea{width:100%;border:1px solid #ddd;border-radius:12px;padding:12px;resize:vertical}
 .profile{text-align:center}
 .avatar{font-size:55px}
 #feed{margin-top:20px}
-@media(max-width:600px){header{padding:12px;flex-wrap:wrap;gap:12px}nav{width:100%;justify-content:space-around}nav a{font-size:12px}main{margin:12px auto}}
+#authBox{max-width:500px;margin:25px auto}
+#authMessage{color:#6654ed;overflow-wrap:anywhere}
+#userPanel{display:none}
+.hidden{display:none!important}
+hr{border:0;border-top:1px solid #eee;margin:20px 0}
+@media(max-width:600px){
+header{padding:12px;flex-wrap:wrap;gap:12px}
+nav{width:100%;justify-content:space-around}
+nav a{font-size:12px}
+main{margin:12px auto}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -42,6 +54,37 @@ textarea{width:100%;border:1px solid #ddd;border-radius:12px;padding:12px;resize
 <a href="#profile">👤 Profile</a>
 </nav>
 </header>
+
+<!-- LOGIN AND SIGN UP -->
+
+<section class="card" id="authBox">
+<h2>💜 Welcome to Friendora</h2>
+<p>Create your account or login.</p>
+
+<div id="authForms">
+
+<h3>✨ Create Account</h3>
+<input id="signupEmail" type="email" placeholder="Your Email">
+<input id="signupPassword" type="password" placeholder="Password (minimum 6 characters)">
+<button id="signupBtn">Sign Up</button>
+
+<hr>
+
+<h3>🔐 Login</h3>
+<input id="loginEmail" type="email" placeholder="Your Email">
+<input id="loginPassword" type="password" placeholder="Password">
+<button id="loginBtn">Login</button>
+
+</div>
+
+<div id="userPanel">
+<h3>🎉 Welcome to Friendora!</h3>
+<p id="userEmail"></p>
+<button id="logoutBtn">Logout</button>
+</div>
+
+<p id="authMessage" role="status" aria-live="polite"></p>
+</section>
 
 <main id="home">
 
@@ -85,7 +128,6 @@ textarea{width:100%;border:1px solid #ddd;border-radius:12px;padding:12px;resize
 <div class="avatar">👤</div>
 <h2>My Profile</h2>
 <p>Welcome to your Friendora profile!</p>
-<button onclick="alert('Profile editing coming soon!')">Edit Profile</button>
 </section>
 
 </main>
@@ -94,48 +136,157 @@ textarea{width:100%;border:1px solid #ddd;border-radius:12px;padding:12px;resize
 function addPost(){
 const input=document.getElementById('postText');
 const text=input.value.trim();
-if(!text){alert('Write something first!');return;}
+
+if(!text){
+alert('Write something first!');
+return;
+}
+
 const post=document.createElement('div');
 post.className='card post';
+
 const heading=document.createElement('h3');
 heading.textContent='👤 Friendora User';
+
 const paragraph=document.createElement('p');
 paragraph.textContent=text;
+
 const actions=document.createElement('div');
 actions.className='actions';
-actions.innerHTML='<button onclick="like(this)">❤️ Like 0</button><button onclick="comment(this)">💬 Comment</button><button onclick="sharePost(this)">↗ Share</button>';
+actions.innerHTML=
+'<button onclick="like(this)">❤️ Like 0</button>'+
+'<button onclick="comment(this)">💬 Comment</button>'+
+'<button onclick="sharePost(this)">↗ Share</button>';
+
 post.append(heading,paragraph,actions);
 document.getElementById('feed').prepend(post);
 input.value='';
 }
+
 function like(button){
-let count=Number(button.dataset.count||0);
-count++;
+let count=Number(button.dataset.count||0)+1;
 button.dataset.count=count;
 button.textContent='❤️ Like '+count;
 }
+
 function comment(button){
 const value=prompt('Write your comment:');
-if(value){
+if(value && value.trim()){
 const p=document.createElement('p');
-p.textContent='💬 '+value;
+p.textContent='💬 '+value.trim();
 button.closest('.post').appendChild(p);
 }
 }
+
 function sharePost(button){
 const text=button.closest('.post').querySelector('p').textContent;
+
 if(navigator.share){
 navigator.share({title:'Friendora',text:text}).catch(()=>{});
 }else if(navigator.clipboard){
 navigator.clipboard.writeText(text).then(()=>alert('Copied!'));
-}else{alert('Sharing is not supported here.');}
+}else{
+alert('Sharing is not supported here.');
 }
+}
+
 function searchPosts(){
 const query=document.getElementById('search').value.toLowerCase();
+
 document.querySelectorAll('.post').forEach(post=>{
-post.style.display=post.innerText.toLowerCase().includes(query)?'block':'none';
+post.style.display=
+post.innerText.toLowerCase().includes(query)?'block':'none';
 });
 }
 </script>
+
+<!-- FIREBASE AUTHENTICATION -->
+
+<script type="module">
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+getAuth,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword,
+signOut,
+onAuthStateChanged
+} from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyCT1NgwSCWnHz41LyRMyQrTW_mHriITqwc",
+authDomain: "friendora-71c78.firebaseapp.com",
+projectId: "friendora-71c78",
+storageBucket: "friendora-71c78.firebasestorage.app",
+messagingSenderId: "1089638307515",
+appId: "1:1089638307515:web:a20fdbb77672eafdc8bb9e",
+measurementId: "G-889NMMZJFW"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const message = document.getElementById('authMessage');
+const authForms = document.getElementById('authForms');
+const userPanel = document.getElementById('userPanel');
+
+document.getElementById('signupBtn').addEventListener('click',async()=>{
+const email=document.getElementById('signupEmail').value.trim();
+const password=document.getElementById('signupPassword').value;
+
+try{
+message.textContent='Creating your account...';
+
+await createUserWithEmailAndPassword(auth,email,password);
+
+message.textContent='Account created successfully! 💜';
+
+}catch(error){
+message.textContent=error.message;
+}
+});
+
+document.getElementById('loginBtn').addEventListener('click',async()=>{
+const email=document.getElementById('loginEmail').value.trim();
+const password=document.getElementById('loginPassword').value;
+
+try{
+message.textContent='Logging in...';
+
+await signInWithEmailAndPassword(auth,email,password);
+
+message.textContent='Welcome back to Friendora! 💜';
+
+}catch(error){
+message.textContent=error.message;
+}
+});
+
+document.getElementById('logoutBtn').addEventListener('click',async()=>{
+try{
+await signOut(auth);
+message.textContent='You have logged out successfully.';
+}catch(error){
+message.textContent=error.message;
+}
+});
+
+onAuthStateChanged(auth,(user)=>{
+if(user){
+authForms.classList.add('hidden');
+userPanel.style.display='block';
+document.getElementById('userEmail').textContent=
+'Logged in as: '+user.email;
+}else{
+authForms.classList.remove('hidden');
+userPanel.style.display='none';
+}
+});
+
+</script>
+
 </body>
 </html>
