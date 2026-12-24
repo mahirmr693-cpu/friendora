@@ -8,723 +8,733 @@
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 
 <style>
+
 *{box-sizing:border-box}
+
 :root{
---blue:#1877f2;
---bg:#f0f2f5;
---card:#fff;
---text:#1c1e21;
---muted:#65676b;
---border:#dddfe2;
---hover:#e4e6eb;
+ --blue:#6655ff;
+ --cyan:#00d9ff;
+ --purple:#a855f7;
+ --bg:#f0f2ff;
+ --card:rgba(255,255,255,.85);
+ --text:#20223a;
+ --muted:#777b99;
+ --border:rgba(105,100,255,.15);
+ --hover:#eeeeff;
+ --shadow:0 12px 35px rgba(70,65,180,.10);
 }
+
 body.dark{
---bg:#18191a;
---card:#242526;
---text:#e4e6eb;
---muted:#b0b3b8;
---border:#3e4042;
---hover:#3a3b3c;
+ --bg:#090d1b;
+ --card:rgba(20,27,49,.94);
+ --text:#f0f3ff;
+ --muted:#a4acc9;
+ --border:rgba(0,217,255,.15);
+ --hover:#202944;
+ --shadow:0 12px 35px rgba(0,0,0,.3);
 }
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-button,input,textarea{font:inherit}
-button{cursor:pointer;border:0}
+
+body{
+ margin:0;
+ background:
+ radial-gradient(ellipse at 10% 5%,rgba(102,85,255,.12),transparent 35%),
+ radial-gradient(ellipse at 90% 20%,rgba(0,217,255,.10),transparent 35%),
+ var(--bg);
+ color:var(--text);
+ font-family:Inter,Arial,sans-serif;
+ transition:background .3s,color .3s;
+ min-height:100vh;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:-1;
+ opacity:.22;
+ background-image:
+ linear-gradient(rgba(110,100,255,.07) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(110,100,255,.07) 1px,transparent 1px);
+ background-size:35px 35px;
+}
+
+button,input,textarea,select{
+ font:inherit;
+}
+
+button{
+ cursor:pointer;
+ border:0;
+ transition:all .25s ease;
+}
+
+button:hover{
+ transform:translateY(-2px);
+ filter:brightness(1.08);
+}
+
 .topbar{
-height:60px;background:var(--card);
-position:sticky;top:0;z-index:20;
-display:flex;align-items:center;justify-content:space-between;
-padding:0 3%;gap:15px;border-bottom:1px solid var(--border);
+ min-height:68px;
+ background:var(--card);
+ backdrop-filter:blur(22px);
+ -webkit-backdrop-filter:blur(22px);
+ border-bottom:1px solid var(--border);
+ box-shadow:var(--shadow);
+ position:sticky;
+ top:0;
+ z-index:20;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:8px 3%;
+ gap:15px;
 }
-.brand{font-size:27px;font-weight:bold;color:var(--blue);white-space:nowrap}
-.search{background:var(--bg);border:0;border-radius:25px;padding:12px 17px;width:250px;color:var(--text);outline:none}
-.top-center{display:flex;justify-content:center;gap:12px;flex:1}
-.top-icon{font-size:23px;background:transparent;color:var(--muted);padding:12px 24px;border-radius:10px}
-.top-icon:hover,.top-icon.selected{background:var(--hover);color:var(--blue)}
-.top-right{display:flex;align-items:center;gap:10px}
-.icon-btn{width:40px;height:40px;border-radius:50%;background:var(--hover);font-size:20px}
-.avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--hover)}
+
+.brand{
+ font-size:27px;
+ font-weight:900;
+ letter-spacing:-1px;
+ background:linear-gradient(100deg,#6655ff,#00bfff,#a855f7);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+ white-space:nowrap;
+}
+
+.search{
+ background:var(--hover);
+ color:var(--text);
+ border:1px solid var(--border);
+ border-radius:25px;
+ padding:13px 19px;
+ width:250px;
+ outline:none;
+}
+
+.search:focus{
+ border-color:var(--cyan);
+ box-shadow:0 0 15px rgba(0,217,255,.2);
+}
+
+.top-center{
+ display:flex;
+ justify-content:center;
+ gap:12px;
+ flex:1;
+}
+
+.top-icon{
+ font-size:24px;
+ background:transparent;
+ color:var(--muted);
+ padding:12px 24px;
+ border-radius:13px;
+}
+
+.top-icon:hover,
+.top-icon.selected{
+ color:var(--cyan);
+ background:var(--hover);
+ box-shadow:0 0 15px rgba(0,217,255,.12);
+}
+
+.top-right{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+
+.icon-btn{
+ width:43px;
+ height:43px;
+ border-radius:15px;
+ background:var(--hover);
+ color:var(--text);
+ font-size:20px;
+ border:1px solid var(--border);
+}
+
+.icon-btn:hover{
+ color:var(--cyan);
+ box-shadow:0 0 16px rgba(0,217,255,.25);
+}
+
+.avatar{
+ width:42px;
+ height:42px;
+ border-radius:50%;
+ object-fit:cover;
+ border:2px solid var(--cyan);
+}
+
 .layout{
-max-width:1500px;margin:auto;
-display:grid;grid-template-columns:260px minmax(350px,680px) 300px;
-gap:20px;padding:20px 15px;
+ max-width:1500px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:260px minmax(350px,680px) 300px;
+ gap:20px;
+ padding:22px 15px;
 }
-.sidebar,.rightbar{position:sticky;top:78px;height:calc(100vh - 90px);overflow-y:auto}
+
+.sidebar,.rightbar{
+ position:sticky;
+ top:85px;
+ height:calc(100vh - 95px);
+ overflow-y:auto;
+}
+
 .sidebar button{
-width:100%;display:flex;align-items:center;gap:14px;
-padding:13px;border-radius:9px;background:transparent;
-color:var(--text);font-weight:bold;text-align:left;margin-bottom:3px;
+ width:100%;
+ display:flex;
+ align-items:center;
+ gap:14px;
+ padding:14px;
+ border-radius:12px;
+ background:transparent;
+ color:var(--text);
+ font-weight:bold;
+ text-align:left;
+ margin-bottom:5px;
 }
-.sidebar button:hover,.sidebar button.active{background:var(--hover);color:var(--blue)}
-.sidebar button span:first-child{font-size:22px;width:28px;text-align:center}
+
+.sidebar button:hover,
+.sidebar button.active{
+ background:linear-gradient(110deg,rgba(102,85,255,.16),rgba(0,217,255,.08));
+ color:var(--blue);
+ box-shadow:inset 3px 0 var(--cyan);
+}
+
+.sidebar button span:first-child{
+ font-size:23px;
+ width:30px;
+ text-align:center;
+}
+
 .card{
-background:var(--card);padding:15px;border-radius:11px;
-margin-bottom:16px;box-shadow:0 1px 2px rgba(0,0,0,.08);
+ background:var(--card);
+ backdrop-filter:blur(18px);
+ -webkit-backdrop-filter:blur(18px);
+ padding:17px;
+ border-radius:17px;
+ margin-bottom:17px;
+ border:1px solid var(--border);
+ box-shadow:var(--shadow);
+ transition:transform .25s,border-color .25s,box-shadow .25s;
 }
+
+.card:hover{
+ border-color:rgba(102,85,255,.35);
+ box-shadow:0 15px 40px rgba(102,85,255,.12);
+}
+
 .hidden{display:none!important}
 .page{display:none}
-.page.active{display:block}
-h2,h3,p{overflow-wrap:anywhere}
-h2{font-size:21px;margin:5px 0 15px}
-h3{font-size:17px;margin:5px 0 12px}
-.muted{color:var(--muted);font-size:13px}
-.row{display:flex;align-items:center;gap:10px}
-.between{display:flex;justify-content:space-between;align-items:center}
-.primary{background:var(--blue);color:white;padding:10px 17px;border-radius:7px;font-weight:bold}
-.normal{background:var(--hover);color:var(--text);padding:9px 14px;border-radius:7px;font-weight:bold}
-.danger{background:#ffe4e4;color:#c62828}
+.page.active{display:block;
+ animation:pageEnter .35s ease;
+}
+
+@keyframes pageEnter{
+ from{opacity:0;transform:translateY(9px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+h2{
+ font-size:22px;
+ margin:5px 0 15px;
+ letter-spacing:-.5px;
+}
+
+h3{
+ font-size:17px;
+ margin:5px 0 12px;
+}
+
+.row{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+
+.between{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.muted{
+ color:var(--muted);
+ font-size:13px;
+}
+
+.primary{
+ background:linear-gradient(110deg,#6655ff,#338cff,#00bfff);
+ color:white;
+ padding:11px 19px;
+ border-radius:10px;
+ font-weight:bold;
+ box-shadow:0 5px 18px rgba(102,85,255,.25);
+}
+
+.primary:hover{
+ box-shadow:0 0 22px rgba(0,217,255,.4);
+}
+
+.normal{
+ background:var(--hover);
+ color:var(--text);
+ padding:10px 15px;
+ border-radius:10px;
+ border:1px solid var(--border);
+ font-weight:bold;
+}
+
+.danger{
+ background:#ff4d6d;
+ color:white;
+}
+
 .field{
-width:100%;padding:12px;background:var(--bg);
-border:1px solid var(--border);border-radius:9px;
-color:var(--text);outline:none;margin:5px 0;
+ width:100%;
+ padding:13px;
+ background:var(--bg);
+ border:1px solid var(--border);
+ border-radius:11px;
+ color:var(--text);
+ outline:none;
+ margin:6px 0;
+ transition:.2s;
 }
-textarea.field{resize:vertical;min-height:80px}
-.story-list{display:flex;gap:10px;overflow-x:auto;padding:5px}
+
+.field:focus{
+ border-color:var(--cyan);
+ box-shadow:0 0 15px rgba(0,217,255,.15);
+}
+
+textarea.field{
+ resize:vertical;
+ min-height:85px;
+}
+
+.story-list{
+ display:flex;
+ gap:12px;
+ overflow-x:auto;
+ padding:7px 3px;
+}
+
 .story{
-position:relative;min-width:115px;height:185px;
-border-radius:12px;overflow:hidden;
-background:linear-gradient(145deg,#1877f2,#8e44ad);
-color:white;display:flex;align-items:flex-end;
-padding:12px;cursor:pointer;
+ position:relative;
+ min-width:115px;
+ height:185px;
+ border-radius:16px;
+ overflow:hidden;
+ background:linear-gradient(145deg,#6655ff,#00bfff,#a855f7);
+ color:white;
+ display:flex;
+ align-items:flex-end;
+ padding:12px;
+ cursor:pointer;
+ box-shadow:0 5px 22px rgba(102,85,255,.2);
+ transition:.3s;
 }
+
+.story:hover{
+ transform:scale(1.045);
+ box-shadow:0 0 20px rgba(0,217,255,.35);
+}
+
 .story img,.story video{
-position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
 }
-.story:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.6))}
-.story b{position:relative;z-index:2}
-.story .story-avatar{
-position:absolute;top:10px;left:10px;
-width:42px;height:42px;border-radius:50%;
-border:4px solid var(--blue);background:white;
-object-fit:cover;z-index:2;
+
+.story:after{
+ content:"";
+ position:absolute;
+ inset:35% 0 0;
+ background:linear-gradient(transparent,rgba(0,0,0,.7));
 }
-.add-story{background:var(--hover);color:var(--text);align-items:center;justify-content:center;text-align:center}
-.add-story strong{font-size:35px;color:var(--blue)}
-.post-head{display:flex;align-items:center;gap:10px}
-.post-name{font-weight:bold}
-.post-body{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 0}
-.post-media{width:100%;max-height:550px;object-fit:contain;background:#111;border-radius:8px}
-.post-stats{display:flex;justify-content:space-between;padding:10px 0;color:var(--muted);font-size:13px;border-bottom:1px solid var(--border)}
-.post-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:7px}
-.post-buttons button{padding:10px 3px;background:transparent;color:var(--muted);font-weight:bold;border-radius:7px}
-.post-buttons button:hover{background:var(--hover)}
-.post-buttons .liked{color:var(--blue)}
-.comment{background:var(--bg);border-radius:12px;padding:9px 12px;margin:7px 0;font-size:13px}
-.comment-form{display:flex;gap:7px;margin-top:8px}
-.comment-form input{flex:1;min-width:0}
-.contact{display:flex;align-items:center;gap:10px;padding:9px;border-radius:8px;cursor:pointer}
-.contact:hover{background:var(--hover)}
-.online{width:10px;height:10px;background:#31a24c;border-radius:50%;margin-left:auto}
-.page-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.person-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.person{background:var(--card);border:1px solid var(--border);padding:14px;border-radius:10px}
-.person img{width:65px;height:65px;border-radius:50%;object-fit:cover}
-.chat-layout{display:grid;grid-template-columns:190px 1fr;gap:12px}
-.chat-list{border-right:1px solid var(--border);padding-right:8px}
-.chat-list button{width:100%;text-align:left;padding:10px;background:transparent;color:var(--text);border-radius:8px}
-.chat-list button:hover{background:var(--hover)}
+
+.story b{
+ position:relative;
+ z-index:2;
+}
+
+.add-story{
+ background:linear-gradient(145deg,rgba(102,85,255,.15),rgba(0,217,255,.15));
+ color:var(--text);
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ border:1px solid var(--border);
+}
+
+.add-story strong{
+ font-size:36px;
+ color:var(--cyan);
+}
+
+.post-head{
+ display:flex;
+ align-items:center;
+ gap:11px;
+}
+
+.post-name{
+ font-weight:bold;
+}
+
+.post-body{
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ padding:13px 0;
+ line-height:1.7;
+}
+
+.post-media{
+ width:100%;
+ max-height:550px;
+ object-fit:contain;
+ background:#111;
+ border-radius:13px;
+}
+
+.post-stats{
+ display:flex;
+ justify-content:space-between;
+ padding:12px 0;
+ color:var(--muted);
+ font-size:13px;
+ border-bottom:1px solid var(--border);
+}
+
+.post-buttons{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:7px;
+ margin-top:9px;
+}
+
+.post-buttons button{
+ padding:12px 3px;
+ background:transparent;
+ color:var(--muted);
+ font-weight:bold;
+ border-radius:10px;
+}
+
+.post-buttons button:hover{
+ background:var(--hover);
+ color:var(--cyan);
+}
+
+.post-buttons .liked{
+ color:var(--blue);
+}
+
+.comment{
+ background:var(--hover);
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:10px 13px;
+ margin:8px 0;
+ font-size:13px;
+}
+
+.comment-form{
+ display:flex;
+ gap:8px;
+ margin-top:10px;
+}
+
+.comment-form input{
+ flex:1;
+ min-width:0;
+}
+
+.contact{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:10px;
+ border-radius:11px;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.contact:hover{
+ background:var(--hover);
+}
+
+.online{
+ width:11px;
+ height:11px;
+ background:#14d99a;
+ border-radius:50%;
+ margin-left:auto;
+ box-shadow:0 0 12px #14d99a;
+}
+
+.person-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:13px;
+}
+
+.person{
+ background:var(--card);
+ border:1px solid var(--border);
+ padding:15px;
+ border-radius:15px;
+ transition:.25s;
+}
+
+.person:hover{
+ transform:translateY(-4px);
+ box-shadow:0 10px 25px rgba(102,85,255,.15);
+}
+
+.person img{
+ width:65px;
+ height:65px;
+ border-radius:50%;
+ object-fit:cover;
+ border:2px solid var(--cyan);
+}
+
+.chat-layout{
+ display:grid;
+ grid-template-columns:190px 1fr;
+ gap:12px;
+}
+
+.chat-list{
+ border-right:1px solid var(--border);
+ padding-right:8px;
+}
+
+.chat-list button{
+ width:100%;
+ text-align:left;
+ padding:12px;
+ background:transparent;
+ color:var(--text);
+ border-radius:11px;
+}
+
+.chat-list button:hover{
+ background:var(--hover);
+ color:var(--blue);
+}
+
 .chat-window{min-width:0}
-.messages{height:350px;overflow:auto;padding:10px}
-.bubble{background:var(--hover);padding:10px 13px;margin:8px 0;border-radius:15px;max-width:80%;width:fit-content;overflow-wrap:anywhere}
-.bubble.mine{margin-left:auto;background:#1877f2;color:white}
-.message-form{display:flex;gap:8px}
-.message-form input{flex:1;min-width:0}
-.notification{padding:13px 5px;border-bottom:1px solid var(--border);display:flex;gap:12px}
-.cover{height:190px;background:linear-gradient(120deg,#1877f2,#7b2cbf);border-radius:12px}
-.cover img{width:100%;height:100%;object-fit:cover;border-radius:12px}
-.profile-pic{width:110px;height:110px;border-radius:50%;border:5px solid var(--card);object-fit:cover;background:var(--hover)}
-.reel-video{width:100%;max-height:550px;background:#111;border-radius:10px}
-.group{padding:15px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px}
-.group-post{background:var(--bg);padding:10px;border-radius:8px;margin-top:10px}
-.footer{text-align:center;color:var(--muted);padding:25px}
-#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#222;color:white;padding:12px 18px;border-radius:20px;z-index:100;display:none}
-.modal{position:fixed;inset:0;background:#000b;z-index:90;display:none;align-items:center;justify-content:center;padding:15px}
+
+.messages{
+ height:350px;
+ overflow:auto;
+ padding:12px;
+}
+
+.bubble{
+ background:var(--hover);
+ padding:11px 15px;
+ margin:9px 0;
+ border-radius:16px 16px 16px 4px;
+ max-width:80%;
+ width:fit-content;
+ overflow-wrap:anywhere;
+ border:1px solid var(--border);
+}
+
+.bubble.mine{
+ margin-left:auto;
+ background:linear-gradient(110deg,#6655ff,#168cff);
+ color:white;
+ border:0;
+ border-radius:16px 16px 4px 16px;
+}
+
+.notification{
+ padding:14px 8px;
+ border-bottom:1px solid var(--border);
+ display:flex;
+ gap:12px;
+ transition:.2s;
+}
+
+.notification:hover{
+ background:var(--hover);
+ border-radius:10px;
+}
+
+.cover{
+ height:190px;
+ background:linear-gradient(110deg,#6655ff,#00bfff,#a855f7);
+ border-radius:15px;
+ overflow:hidden;
+ box-shadow:0 8px 25px rgba(102,85,255,.2);
+}
+
+.cover img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ border-radius:15px;
+}
+
+.profile-pic{
+ width:110px;
+ height:110px;
+ border-radius:50%;
+ border:4px solid var(--card);
+ outline:3px solid var(--cyan);
+ object-fit:cover;
+ background:var(--hover);
+}
+
+.reel-video{
+ width:100%;
+ max-height:550px;
+ background:#111;
+ border-radius:15px;
+}
+
+.group{
+ padding:17px;
+ border:1px solid var(--border);
+ border-radius:15px;
+ margin-bottom:12px;
+ background:var(--card);
+}
+
+.group-post{
+ background:var(--hover);
+ padding:12px;
+ border-radius:11px;
+ margin-top:10px;
+}
+
+.footer{
+ text-align:center;
+ color:var(--muted);
+ padding:25px;
+}
+
+#toast{
+ position:fixed;
+ bottom:25px;
+ left:50%;
+ transform:translateX(-50%);
+ background:linear-gradient(110deg,#6655ff,#168cff);
+ color:white;
+ padding:13px 20px;
+ border-radius:25px;
+ z-index:100;
+ display:none;
+ box-shadow:0 5px 25px rgba(102,85,255,.3);
+}
+
+.modal{
+ position:fixed;
+ inset:0;
+ background:rgba(4,7,20,.8);
+ backdrop-filter:blur(9px);
+ z-index:90;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+}
+
 .modal.show{display:flex}
-.modal-box{background:var(--card);padding:20px;border-radius:12px;width:min(550px,100%);max-height:90vh;overflow:auto}
+
+.modal-box{
+ background:var(--card);
+ color:var(--text);
+ border:1px solid var(--border);
+ padding:22px;
+ border-radius:19px;
+ width:min(550px,100%);
+ max-height:90vh;
+ overflow:auto;
+ box-shadow:0 20px 70px rgba(0,0,0,.3);
+}
+
+::-webkit-scrollbar{width:7px;height:7px}
+::-webkit-scrollbar-thumb{
+ background:linear-gradient(#6655ff,#00bfff);
+ border-radius:10px;
+}
+
 @media(max-width:1050px){
-.layout{grid-template-columns:210px minmax(0,1fr)}
-.rightbar{display:none}
+ .layout{grid-template-columns:210px minmax(0,1fr)}
+ .rightbar{display:none}
 }
+
 @media(max-width:680px){
-.topbar{height:auto;min-height:58px;padding:7px 10px;flex-wrap:wrap}
-.brand{font-size:21px}
-.search{width:100%}
-.top-center{display:none}
-.layout{display:block;padding:10px 8px}
-.sidebar{
-position:fixed;top:auto;bottom:0;left:0;right:0;
-height:auto;background:var(--card);z-index:30;
-display:flex;overflow-x:auto;padding:5px 2px;
-border-top:1px solid var(--border);gap:2px;
-}
-.sidebar button{
-min-width:55px;width:auto;flex-direction:column;
-justify-content:center;gap:1px;padding:5px 7px;
-font-size:10px;text-align:center;margin:0;
-}
-.sidebar button span:first-child{width:auto;font-size:19px}
-.sidebar button span:last-child{white-space:nowrap}
-main{padding-bottom:75px}
-.story{min-width:95px;height:145px}
-.person-grid{grid-template-columns:1fr}
-.chat-layout{grid-template-columns:100px 1fr}
-.chat-list button{font-size:12px}
-.cover{height:140px}
-.profile-pic{width:85px;height:85px}
-}
-</style>
-</head>
-
-<body>
-
-<header class="topbar">
-  <div class="brand">🌐 Friendora</div>
-
-  <input id="search" class="search"
-    placeholder="🔍 Search Friendora..."
-    onkeydown="if(event.key==='Enter')searchAll()">
-
-  <div class="top-center">
-    <button class="top-icon selected" onclick="go('Home')">🏠</button>
-    <button class="top-icon" onclick="go('Friends')">👥</button>
-    <button class="top-icon" onclick="go('Reels')">🎬</button>
-    <button class="top-icon" onclick="go('Groups')">👨‍👩‍👧</button>
-  </div>
-
-  <div class="top-right">
-    <button class="icon-btn" onclick="go('Messages')">💬</button>
-    <button class="icon-btn" onclick="go('Notifications')">🔔</button>
-    <button class="icon-btn" onclick="toggleDark()">🌙</button>
-    <img id="headerAvatar" class="avatar"
-      src="https://lh3.googleusercontent.com/a/ACg8ocIHeHaPTg_IEQ0jMTV7wia9Qd8SB3uznSUKevJ6lURlO2tiYA=s96-c">
-  </div>
-</header>
-
-<div class="layout">
-
-<!-- LEFT MENU -->
-
-<aside class="sidebar">
-
-<button class="active" data-page="Home" onclick="go('Home')"><span>🏠</span><span>Home</span></button>
-<button data-page="Friends" onclick="go('Friends')"><span>👥</span><span>Friends</span></button>
-<button data-page="Messages" onclick="go('Messages')"><span>💬</span><span>Messenger</span></button>
-<button data-page="Notifications" onclick="go('Notifications')"><span>🔔</span><span>Notifications</span></button>
-<button data-page="Reels" onclick="go('Reels')"><span>🎬</span><span>Reels</span></button>
-<button data-page="Groups" onclick="go('Groups')"><span>👨‍👩‍👧</span><span>Groups</span></button>
-<button data-page="Profile" onclick="go('Profile')"><span>👤</span><span>Profile</span></button>
-<button data-page="Settings" onclick="go('Settings')"><span>⚙️</span><span>Settings</span></button>
-
-</aside>
-
-<main>
-
-<!-- HOME -->
-
-<section class="page active" id="Home">
-
-<div class="card">
-  <div class="between">
-    <h3>Stories</h3>
-    <span class="muted">See all</span>
-  </div>
-
-  <div class="story-list" id="stories"></div>
-
-  <input type="file" id="storyFile" hidden accept="image/*,video/*"
-    onchange="addStory(event)">
-</div>
-
-<div class="card">
-
-  <div class="row">
-    <img id="composerAvatar" class="avatar"
-      src="https://lh3.googleusercontent.com/a/ACg8ocIHeHaPTg_IEQ0jMTV7wia9Qd8SB3uznSUKevJ6lURlO2tiYA=s96-c">
-    <b id="composerName">Mr Mahir</b>
-  </div>
-
-  <textarea id="postText" class="field"
-    placeholder="What's on your mind, Mr Mahir?"></textarea>
-
-  <div class="row">
-    <label class="normal">
-      📷 Photo/Video
-      <input type="file" id="postFile" hidden accept="image/*,video/*">
-    </label>
-
-    <button class="normal" onclick="document.getElementById('postText').value+=' 😊'">
-      😊 Feeling
-    </button>
-
-    <button class="primary" style="margin-left:auto" onclick="publishPost()">
-      Publish Post
-    </button>
-  </div>
-
-  <p id="fileName" class="muted"></p>
-</div>
-
-<div id="feed"></div>
-</section>
-
-<!-- FRIENDS -->
-
-<section class="page" id="Friends">
-<div class="card">
-  <div class="page-title">
-    <h2>👥 Friends</h2>
-    <span class="muted">Your community</span>
-  </div>
-  <input class="field" id="peopleSearch" placeholder="Search friends..." oninput="renderFriends()">
-</div>
-
-<div class="card">
-<h3>Friend Requests</h3>
-<div id="requests"></div>
-</div>
-
-<div class="card">
-<h3>People You May Know</h3>
-<div id="people" class="person-grid"></div>
-</div>
-
-<div class="card">
-<h3>Your Friends</h3>
-<div id="friendList" class="person-grid"></div>
-</div>
-</section>
-
-<!-- MESSENGER -->
-
-<section class="page" id="Messages">
-<div class="card">
-<h2>💬 Messenger</h2>
-
-<div class="chat-layout">
-  <div class="chat-list" id="chatList"></div>
-
-  <div class="chat-window">
-    <h3 id="chatTitle">Select a friend</h3>
-    <div id="messages" class="messages">
-      <p class="muted">Choose a friend to chat.</p>
-    </div>
-
-    <form class="message-form" onsubmit="sendMessage(event)">
-      <input id="messageInput" class="field"
-        placeholder="Write a message..." autocomplete="off">
-      <button class="primary">Send</button>
-    </form>
-  </div>
-</div>
-</div>
-</section>
-
-<!-- NOTIFICATIONS -->
-
-<section class="page" id="Notifications">
-<div class="card">
-  <div class="between">
-    <h2>🔔 Notifications</h2>
-    <button class="normal" onclick="clearNotifications()">Clear All</button>
-  </div>
-  <div id="notifications"></div>
-</div>
-</section>
-
-<!-- REELS -->
-
-<section class="page" id="Reels">
-<div class="card">
-  <h2>🎬 Reels</h2>
-  <label class="normal">
-    ➕ Upload Video
-    <input type="file" hidden accept="video/*" id="reelFile" onchange="addReel(event)">
-  </label>
-</div>
-<div id="reelFeed"></div>
-</section>
-
-<!-- GROUPS -->
-
-<section class="page" id="Groups">
-<div class="card">
-  <div class="between">
-    <h2>👨‍👩‍👧 Groups</h2>
-    <button class="primary" onclick="createGroup()">+ Create Group</button>
-  </div>
-  <p class="muted">Create your own community!</p>
-</div>
-<div id="groups"></div>
-</section>
-
-<!-- PROFILE -->
-
-<section class="page" id="Profile">
-<div class="card">
-  <div class="cover" id="cover">
-    <img id="coverPhoto" hidden>
-  </div>
-
-  <br>
-
-  <div class="row">
-    <img class="profile-pic" id="profilePhoto"
-      src="https://lh3.googleusercontent.com/a/ACg8ocIHeHaPTg_IEQ0jMTV7wia9Qd8SB3uznSUKevJ6lURlO2tiYA=s96-c">
-
-    <div>
-      <h2 id="profileHeading">Mr Mahir</h2>
-      <p class="muted">Friendora Member</p>
-    </div>
-  </div>
-
-  <hr style="border-color:var(--border)">
-
-  <label class="normal">
-    📷 Change Profile Photo
-    <input type="file" id="avatarFile" hidden accept="image/*" onchange="changePhoto(event)">
-  </label>
-
-  <label class="normal">
-    🖼️ Change Cover
-    <input type="file" id="coverFile" hidden accept="image/*" onchange="changeCover(event)">
-  </label>
-
-  <br><br>
-  <input id="profileName" class="field" placeholder="Your name">
-  <textarea id="profileBio" class="field" placeholder="Write your bio..."></textarea>
-
-  <button class="primary" onclick="saveProfile()">Save Profile</button>
-</div>
-
-<div class="card">
-<h3>My Posts</h3>
-<div id="myPosts"></div>
-</div>
-</section>
-
-<!-- SETTINGS -->
-
-<section class="page" id="Settings">
-<div class="card">
-<h2>⚙️ Settings</h2>
-
-<button class="normal full" onclick="toggleDark()">🌙 Toggle Dark Mode</button>
-
-<br><br>
-
-<label>Post Privacy</label>
-<select id="privacy" class="field" onchange="save()">
-<option>Public</option>
-<option>Friends</option>
-<option>Only me</option>
-</select>
-
-<br><br>
-
-<h3>Account</h3>
-<p>Google Login can be connected using your existing Client ID.</p>
-<button class="normal" onclick="googleLogin()">Google Sign In</button>
-<button class="normal" onclick="resetDemo()">Reset Demo Data</button>
-</div>
-</section>
-
-</main>
-
-<!-- RIGHT SIDEBAR -->
-
-<aside class="rightbar">
-
-<div class="card">
-<h3>🌟 Trending</h3>
-<div id="trending">
-  <p class="muted">#Friendora</p>
-  <p class="muted">#Technology</p>
-  <p class="muted">#Gaming</p>
-  <p class="muted">#Photography</p>
-</div>
-</div>
-
-<div class="card">
-<h3>🟢 Contacts</h3>
-<div id="contacts"></div>
-</div>
-
-<div class="card">
-<h3>About Friendora</h3>
-<p class="muted">Connect with your friends and share your world!</p>
-</div>
-
-</aside>
-</div>
-
-<div class="footer">© 2026 Friendora · Social World</div>
-
-<div id="toast"></div>
-
-<div id="modal" class="modal" onclick="if(event.target===this)closeModal()">
-<div class="modal-box">
-<button class="normal" style="float:right" onclick="closeModal()">✕</button>
-<div id="modalContent"></div>
-</div>
-</div>
-
-<script>
-const CLIENT_ID="1089638307515-6fesa4odu3ciliobp9cipaq52hvdh7ru.apps.googleusercontent.com";
-const AVATAR="https://lh3.googleusercontent.com/a/ACg8ocIHeHaPTg_IEQ0jMTV7wia9Qd8SB3uznSUKevJ6lURlO2tiYA=s96-c";
-const PEOPLE=[
-{name:"Alex Johnson",email:"alex@demo.local",avatar:"https://i.pravatar.cc/100?img=12"},
-{name:"Sarah Smith",email:"sarah@demo.local",avatar:"https://i.pravatar.cc/100?img=47"},
-{name:"David Brown",email:"david@demo.local",avatar:"https://i.pravatar.cc/100?img=13"},
-{name:"Emma Wilson",email:"emma@demo.local",avatar:"https://i.pravatar.cc/100?img=44"},
-{name:"James",email:"james@demo.local",avatar:"https://i.pravatar.cc/100?img=68"},
-{name:"Olivia",email:"olivia@demo.local",avatar:"https://i.pravatar.cc/100?img=49"}
-];
-
-let me={name:"Mr Mahir",email:"mahir@demo.local",avatar:AVATAR,bio:"Welcome to my Friendora profile!"};
-let activeChat="";
-
-let state={
-posts:[],
-stories:[],
-friends:["alex@demo.local","sarah@demo.local"],
-requests:[{id:"req1",email:"david@demo.local"}],
-notifications:[],
-messages:[],
-groups:[],
-reels:[],
-dark:false,
-privacy:"Public"
-};
-
-let dbPromise;
-let mediaURLs={};
-
-function esc(s){
- return String(s??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+ .topbar{
+ height:auto;
+ min-height:58px;
+ padding:7px 10px;
+ flex-wrap:wrap;
+ }
+ .brand{font-size:21px}
+ .search{width:100%}
+ .top-center{display:none}
+ .layout{display:block;padding:10px 8px}
+ .sidebar{
+ position:fixed;
+ top:auto;
+ bottom:0;
+ left:0;
+ right:0;
+ height:auto;
+ background:var(--card);
+ backdrop-filter:blur(20px);
+ z-index:30;
+ display:flex;
+ overflow-x:auto;
+ padding:6px 2px;
+ border-top:1px solid var(--border);
+ gap:2px;
+ }
+ .sidebar button{
+ min-width:55px;
+ width:auto;
+ flex-direction:column;
+ justify-content:center;
+ gap:2px;
+ padding:5px 7px;
+ font-size:10px;
+ text-align:center;
+ margin:0;
+ }
+ .sidebar button span:first-child{
+ width:auto;
+ font-size:19px;
+ }
+ .sidebar button span:last-child{white-space:nowrap}
+ main{padding-bottom:80px}
+ .story{min-width:95px;height:145px}
+ .person-grid{grid-template-columns:1fr}
+ .chat-layout{grid-template-columns:100px 1fr}
+ .chat-list button{font-size:12px}
+ .cover{height:140px}
+ .profile-pic{width:85px;height:85px}
 }
 
-function save(){
- try{
- localStorage.setItem("friendora_fb_demo",JSON.stringify(state));
- localStorage.setItem("friendora_profile_demo",JSON.stringify(me));
- }catch(e){toast("Storage full. Remove some posts.");}
-}
-
-function load(){
- try{
- const s=JSON.parse(localStorage.getItem("friendora_fb_demo"));
- const p=JSON.parse(localStorage.getItem("friendora_profile_demo"));
- if(s)state={...state,...s};
- if(p)me={...me,...p};
- }catch(e){}
- if(!state.posts.length){
- state.posts=[
- {id:"p1",name:"Alex Johnson",email:PEOPLE[0].email,avatar:PEOPLE[0].avatar,text:"Welcome to Friendora! Our new social world is here! 🎉🌍",likes:[],comments:[{name:"Sarah",text:"Welcome!"}],mediaId:""},
- {id:"p2",name:"Sarah Smith",email:PEOPLE[1].email,avatar:PEOPLE[1].avatar,text:"Hello everyone! 👋 #Friendora #Friends",likes:[],comments:[],mediaId:""}
- ];
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+  scroll-behavior:auto!important;
  }
 }
 
-function toast(msg){
- const t=document.getElementById("toast");
- t.textContent=msg;t.style.display="block";
- clearTimeout(toast.timer);
- toast.timer=setTimeout(()=>t.style.display="none",2500);
-}
-
-function go(id){
- document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll(".sidebar button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
- document.querySelectorAll(".top-icon").forEach(x=>x.classList.remove("selected"));
- if(id==="Home")renderFeed();
- if(id==="Friends")renderFriends();
- if(id==="Messages")renderChats();
- if(id==="Notifications")renderNotifications();
- if(id==="Reels")renderReels();
- if(id==="Groups")renderGroups();
- if(id==="Profile")renderProfile();
- window.scrollTo(0,0);
-}
-
-function toggleDark(){
- state.dark=!state.dark;
- document.body.classList.toggle("dark",state.dark);
- save();
- toast("Theme changed.");
-}
-
-function findPerson(email){
- return PEOPLE.find(p=>p.email===email)||{name:email,avatar:AVATAR};
-}
-
-function updateIdentity(){
- document.getElementById("headerAvatar").src=me.avatar;
- document.getElementById("composerAvatar").src=me.avatar;
- document.getElementById("composerName").textContent=me.name;
- document.getElementById("profileHeading").textContent=me.name;
-}
-
-function notify(text){
- state.notifications.unshift({id:Date.now()+Math.random(),text,time:Date.now()});
- save();
-}
-
-function openModal(html){
- document.getElementById("modalContent").innerHTML=html;
- document.getElementById("modal").classList.add("show");
-}
-
-function closeModal(){
- document.getElementById("modal").classList.remove("show");
-}
-
-function openDB(){
- if(!window.indexedDB)return Promise.reject("IndexedDB unavailable");
- if(!dbPromise){
- dbPromise=new Promise((resolve,reject)=>{
- const r=indexedDB.open("FriendoraMedia",1);
- r.onupgradeneeded=()=>{
- if(!r.result.objectStoreNames.contains("media"))
- r.result.createObjectStore("media");
- };
- r.onsuccess=()=>resolve(r.result);
- r.onerror=()=>reject(r.error);
- });
- }
- return dbPromise;
-}
-
-async function storeFile(file){
- const db=await openDB();
- const id="media_"+Date.now()+"_"+Math.random().toString(36).slice(2);
- await new Promise((resolve,reject)=>{
- const tx=db.transaction("media","readwrite");
- tx.objectStore("media").put(file,id);
- tx.oncomplete=resolve;
- tx.onerror=()=>reject(tx.error);
- });
- return id;
-}
-
-async function getMedia(id){
- if(!id)return "";
- if(mediaURLs[id])return mediaURLs[id];
- const db=await openDB();
- const blob=await new Promise((resolve,reject)=>{
- const req=db.transaction("media","readonly").objectStore("media").get(id);
- req.onsuccess=()=>resolve(req.result);
- req.onerror=()=>reject(req.error);
- });
- if(!blob)return "";
- return mediaURLs[id]=URL.createObjectURL(blob);
-}
-
-function compress(file,max=1200){
- return new Promise((resolve,reject)=>{
- const reader=new FileReader();
- reader.onerror=()=>reject(reader.error);
- reader.onload=()=>{
- const img=new Image();
- img.onerror=()=>reject("Invalid image");
- img.onload=()=>{
- const scale=Math.min(1,max/Math.max(img.width,img.height));
- const c=document.createElement("canvas");
- c.width=Math.round(img.width*scale);
- c.height=Math.round(img.height*scale);
- c.getContext("2d").drawImage(img,0,0,c.width,c.height);
- c.toBlob(b=>b?resolve(b):reject("Compression failed"),"image/jpeg",.75);
- };
- img.src=reader.result;
- };
- reader.readAsDataURL(file);
- });
-}
-
-/* STORIES */
-
-const demoStories=[
-{name:"Alex Johnson",avatar:PEOPLE[0].avatar},
-{name:"Sarah Smith",avatar:PEOPLE[1].avatar},
-{name:"David Brown",avatar:PEOPLE[2].avatar},
-{name:"Emma Wilson",avatar:PEOPLE[3].avatar}
-];
-
-function renderStories(){
- const box=document.getElementById("stories");
- box.innerHTML=`
- <div class="story add-story" onclick="document.getElementById('storyFile').click()">
- <div><strong>＋</strong><br><b>Add Story</b></div></div>`;
- demoStories.forEach(s=>{
- box.innerHTML+=`
- <div class="story" onclick="toast('${s.name} Story')">
- <img class="story-avatar" src="${s.avatar}">
- <b>${esc(s.name)}</b></div>`;
- });
- state.stories.forEach(s=>{
- const html=`<div class="story" onclick="viewStory('${s.id}')">
- <b>${esc(s.name)}</b></div>`;
- box.innerHTML+=html;
- });
- hydrateMedia(box);
-}
-
-async function hydrateMedia(root){
- for(const el of root.querySelectorAll("[data-media]")){
- const url=await getMedia(el.dataset.media);
- if(!url)continue;
- const media=el.dataset.type==="video"?
- document.createElement("video"):document.createElement("img");
- media.src=url;media.className="post-media";
- if(media.tagName==="VIDEO"){media.controls=true;media.playsInline=true;}
- el.replaceWith(media);
- }
-}
-
-async function addStory(e){
- const file=e.target.files[0];if(!file)return;
- try{
- const blob=file.type.startsWith("image/")?await compress(file,900):file;
- const id=await storeFile(blob);
- state.stories.unshift({id,name:me.name,type:blob.type,time:Date.now()});
- save();renderStories();toast("Story added!");
- }catch(err){toast("Could not add story.");}
- e.target.value="";
-}
-
-async function viewStory(id){
- const s=state.stories.find(x=>x.id===id);if(!s)return;
- const url=await getMedia(s.id);
- const html=s.type.startsWith("video/")?
- `<video src="${url}" controls autoplay style="width:100%"></video>`:
- `<img src="${url}" style="width:100%;border-radius:10px">`;
- openModal(`<h2>${esc(s.name)}'s Story</h2>${html}`);
-}
-
-/* POSTS */
-
-document.getElementById("postFile").onchange=e=>{
- document.getElementById("fileName").textContent=e.target.files[0]?.name||"";
-};
-
-async function publishPost(){
- const text=document.getElementById("postText").value.trim();
- const file=document.getElementById("postFile").files[0];
- if(!text&&!file){toast("Write something or select a file.");return;}
- try{
- let id="",type="";
- if(file){
- const blob=file.type.startsWith("image/")?await compress(file,1400):file;
- if(!blob.type.startsWith("image/")&&!blob.type.startsWith("video/"))throw 0;
- id=await storeFile(blob);type=blob.type;
- }
- state.posts.unshift({
- id:"p"+Date.now(),name:me.name,email:me.email,avatar:me.avatar,
- text,mediaId:id,type,likes:[],comments:[],time:Date.now(),
- privacy:document.getElementById("privacy")?.value||state.privacy
- });
- save();
  document.getElementById("postText").value="";
  document.getElementById("postFile").value="";
  document.getElementById("fileName").textContent="";
