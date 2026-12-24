@@ -2,300 +2,204 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Friendora - Social World</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1877f2">
+<title>Friendora — Social World</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f0f2f5;color:#222;font-family:Arial}
-body.dark{background:#171b22;color:white}
-header{background:white;padding:15px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.dark header,.dark .card{background:#252b35;color:white}
-.logo{font-size:24px;color:#1877f2;font-weight:bold}
-button{border:0;padding:10px 14px;border-radius:8px;cursor:pointer;background:#e7eaf0;color:#222;font-weight:bold}
-.primary{background:#1877f2;color:white}
-.layout{max-width:1100px;margin:20px auto;display:grid;grid-template-columns:200px 1fr;gap:18px;padding:10px}
-.card{background:white;padding:16px;border-radius:12px;margin-bottom:15px}
-.side button{display:block;width:100%;margin:5px 0;text-align:left}
-.hidden{display:none!important}
-input,textarea{padding:12px;border:1px solid #ddd;border-radius:8px;max-width:100%;background:transparent;color:inherit}
-textarea{width:100%;margin:10px 0}
-.avatar{width:85px;height:85px;border-radius:50%;object-fit:cover}
-.user-area{display:flex;align-items:center;gap:8px}
-.user-area img{width:38px;height:38px;border-radius:50%;object-fit:cover}
-.story-list{display:flex;gap:10px;overflow-x:auto}
-.story{min-width:100px;height:145px;border-radius:12px;background:linear-gradient(140deg,#1877f2,#9b59b6);color:white;display:flex;align-items:end;justify-content:center;padding:10px;cursor:pointer;overflow:hidden}
-.story img{width:100%;height:100%;object-fit:cover}
-.story-card{position:relative}
-.post-image{max-width:100%;width:100%;border-radius:10px;margin-top:10px}
-.actions{display:flex;gap:8px;margin-top:12px}
-footer{text-align:center;padding:20px;color:#888}
-@media(max-width:650px){.layout{grid-template-columns:1fr}.side{display:none}}
+:root{--blue:#1877f2;--bg:#f0f2f5;--surface:#fff;--text:#1c1e21;--muted:#65676b;--line:#e4e6eb;--soft:#e7f3ff;--shadow:0 2px 10px rgba(0,0,0,.06)}
+*{box-sizing:border-box}.hidden{display:none!important}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Arial,Helvetica,sans-serif}body.dark{--bg:#151922;--surface:#222936;--text:#f3f5f8;--muted:#b0b7c3;--line:#394252;--soft:#1d3b60;--shadow:0 2px 12px rgba(0,0,0,.22)}
+button,input,textarea,select{font:inherit}button{border:0;border-radius:9px;padding:10px 13px;background:#e7eaf0;color:#20242b;font-weight:700;cursor:pointer;transition:.15s}button:hover{filter:brightness(.97)}button:disabled{opacity:.55;cursor:not-allowed}.primary{background:var(--blue);color:#fff}.danger{background:#ffe8e8;color:#b42318}.ghost{background:transparent;color:var(--text)}.small{padding:7px 10px;font-size:13px}.full{width:100%}
+header{height:auto;min-height:64px;position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,calc((100% - 1180px)/2))} .brand{display:flex;align-items:center;gap:9px;font-size:24px;font-weight:800;color:var(--blue);white-space:nowrap}.brand-mark{width:35px;height:35px;border-radius:11px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:21px}.header-center{flex:1;max-width:420px}.searchbox{width:100%;border:0;border-radius:22px;background:var(--bg);padding:11px 16px;color:var(--text);outline:0}.header-actions{display:flex;align-items:center;gap:8px}.auth-area{display:flex;align-items:center;gap:9px}.auth-area img{width:35px;height:35px;border-radius:50%;object-fit:cover}.login-note{color:var(--muted);font-size:12px}
+.app{max-width:1180px;margin:18px auto;padding:0 12px;display:grid;grid-template-columns:225px minmax(0,1fr) 245px;gap:17px;align-items:start}.sidebar,.rightbar{position:sticky;top:82px}.card{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:16px;margin-bottom:15px;box-shadow:var(--shadow)}.side-title{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:4px 10px 10px}.nav-btn{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:transparent;color:var(--text);padding:11px 12px;margin:3px 0;border-radius:9px}.nav-btn:hover,.nav-btn.active{background:var(--soft);color:var(--blue)}.nav-icon{font-size:20px;width:24px;text-align:center}.nav-badge{margin-left:auto;font-size:11px;background:#e5484d;color:#fff;border-radius:20px;padding:2px 7px}.section{display:none}.section.active{display:block}.section-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 13px}.section-heading h2{margin:0;font-size:21px}.muted{color:var(--muted)}.tiny{font-size:12px}.row{display:flex;align-items:center;gap:10px}.between{display:flex;justify-content:space-between;align-items:center;gap:10px}.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:var(--bg);flex-shrink:0}.avatar.big{width:88px;height:88px;border:3px solid var(--surface)}.avatar.small-avatar{width:34px;height:34px}.field{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px 12px;background:var(--surface);color:var(--text);outline-color:var(--blue)}textarea.field{min-height:88px;resize:vertical}.file-label{display:inline-flex;gap:7px;align-items:center;border-radius:9px;padding:9px 11px;background:var(--bg);cursor:pointer;font-weight:700}.file-label input{display:none}.composer-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}.stories{display:flex;gap:11px;overflow-x:auto;padding:2px 1px 7px}.story-tile{position:relative;min-width:105px;height:155px;border-radius:13px;overflow:hidden;background:linear-gradient(145deg,#1877f2,#8e44ad);color:#fff;display:flex;align-items:flex-end;padding:10px;cursor:pointer;border:1px solid var(--line)}.story-tile img,.story-tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.story-tile:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.6))}.story-tile span{position:relative;z-index:1;font-weight:700;font-size:13px;text-shadow:0 1px 3px #000}.story-add{align-items:center;justify-content:center;text-align:center;background:var(--bg);color:var(--text);font-size:13px}.story-add strong{display:block;font-size:27px;color:var(--blue)}.post-head{display:flex;align-items:center;gap:10px}.post-name{font-weight:700}.post-menu{margin-left:auto}.post-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:13px 0}.post-media{display:block;width:100%;max-height:560px;object-fit:contain;background:#10141b;border-radius:10px;margin-top:8px}.post-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;padding:10px 2px;border-bottom:1px solid var(--line)}.post-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding-top:8px}.post-actions button{background:transparent;color:var(--muted)}.post-actions button.liked{color:var(--blue)}.comment-list{border-top:1px solid var(--line);margin-top:9px;padding-top:8px}.comment{background:var(--bg);border-radius:11px;padding:8px 10px;margin:6px 0;font-size:13px}.comment-form{display:flex;gap:7px;margin-top:8px}.comment-form input{min-width:0;flex:1}
+.profile-cover{height:175px;background:linear-gradient(120deg,#1877f2,#8e44ad);border-radius:12px;overflow:hidden;position:relative}.profile-cover img{width:100%;height:100%;object-fit:cover}.profile-info{display:flex;gap:14px;align-items:flex-end;margin:-42px 0 12px 16px;position:relative}.profile-info .avatar{width:104px;height:104px}.profile-bio{white-space:pre-wrap;color:var(--muted);margin:5px 0 12px}.grid-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.person-card,.group-card{border:1px solid var(--line);border-radius:11px;padding:13px;min-width:0}.person-card .row{margin-bottom:10px}.status-dot{width:9px;height:9px;border-radius:50%;background:#31a24c;display:inline-block;margin-right:5px}.chat-layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:12px;min-height:390px}.chat-list{border-right:1px solid var(--line);padding-right:9px}.chat-person{width:100%;display:flex;gap:8px;align-items:center;text-align:left;background:transparent;color:var(--text);margin:3px 0;padding:8px}.chat-person.selected{background:var(--soft);color:var(--blue)}.chat-window{display:flex;flex-direction:column;min-width:0}.messages{flex:1;min-height:260px;max-height:420px;overflow:auto;padding:8px}.bubble{max-width:78%;padding:9px 12px;border-radius:14px;background:var(--bg);margin:7px 0;overflow-wrap:anywhere}.bubble.mine{margin-left:auto;background:var(--soft)}.message-compose{display:flex;gap:8px;margin-top:9px}.message-compose input{flex:1;min-width:0}.notification{display:flex;gap:11px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.notification:last-child{border:0}.notif-icon{width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center}.reel-video{width:100%;max-height:540px;background:#111;border-radius:10px}.group-post{padding:10px;border-radius:10px;background:var(--bg);margin-top:9px}.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:var(--soft);color:var(--blue);font-size:13px;margin:3px}.empty{padding:25px 10px;text-align:center;color:var(--muted)}.online-row{display:flex;align-items:center;gap:9px;padding:7px 0}.online-row img{width:31px;height:31px;border-radius:50%;object-fit:cover}.trend{display:block;width:100%;text-align:left;background:transparent;color:var(--text);padding:8px 2px}.trend b{color:var(--blue)}.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:15px;z-index:50}.modal-backdrop.open{display:flex}.modal{position:relative;width:min(720px,100%);max-height:92vh;overflow:auto;background:var(--surface);color:var(--text);border-radius:14px;padding:18px}.modal-close{position:absolute;right:12px;top:12px}.story-view-media{display:block;max-width:100%;max-height:75vh;margin:35px auto 0;border-radius:10px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1c1e21;color:#fff;padding:11px 16px;border-radius:25px;z-index:80;box-shadow:var(--shadow);display:none;max-width:90%;text-align:center}.toast.show{display:block}.rightbar .card{padding:14px}.footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:980px){.app{grid-template-columns:190px minmax(0,1fr)}.rightbar{display:none}}
+@media(max-width:650px){header{padding:9px 11px;min-height:58px}.brand{font-size:20px}.header-center{order:3;flex-basis:100%;max-width:none}.app{display:block;margin:10px auto;padding:0 9px}.sidebar{position:fixed;z-index:30;top:auto;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--line);padding:5px 4px calc(5px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;gap:1px;overflow-x:auto}.sidebar .side-title{display:none}.nav-btn{width:auto;min-width:53px;display:flex;flex-direction:column;gap:1px;padding:5px 6px;margin:0;font-size:10px;text-align:center}.nav-icon{font-size:19px;width:auto}.nav-btn span:nth-child(2){white-space:nowrap}.nav-badge{position:absolute;margin:0 0 25px 25px}.app main{padding-bottom:82px}.card{padding:13px;margin-bottom:11px}.story-tile{min-width:88px;height:132px}.grid-cards{grid-template-columns:1fr}.chat-layout{grid-template-columns:110px minmax(0,1fr)}.chat-person{font-size:12px;display:block;text-align:center}.chat-person img{display:block;margin:0 auto 4px}.profile-cover{height:135px}.profile-info .avatar{width:84px;height:84px}.profile-info{margin-top:-34px}.header-actions #themeButton{padding:8px}.login-note{display:none}}
 </style>
 </head>
 <body>
-
 <header>
-<div class="logo">🌐 Friendora</div>
-<div id="authArea"><div id="googleButton"></div></div>
-<button onclick="toggleDark()">🌙</button>
+  <div class="brand"><span class="brand-mark">f</span> Friendora</div>
+  <div class="header-center"><input id="globalSearch" class="searchbox" placeholder="Search people, posts and hashtags…" aria-label="Search Friendora" onkeydown="if(event.key==='Enter')searchEverywhere()"></div>
+  <div class="header-actions">
+    <button id="themeButton" title="Toggle dark mode" onclick="toggleDark()">🌙</button>
+    <div id="authArea" class="auth-area"><div id="googleButton"></div><span class="login-note">Sign in to post</span></div>
+  </div>
 </header>
 
-<div class="layout">
-<aside class="side card">
-<h3>Menu</h3>
-<button onclick="show('Home')">🏠 Home</button>
-<button onclick="show('Friends')">👥 Friends</button>
-<button onclick="show('Messages')">💬 Messenger</button>
-<button onclick="show('Profile')">👤 Profile</button>
-<button onclick="show('Settings')">⚙️ Settings</button>
-</aside>
+<div class="app">
+  <aside class="sidebar card">
+    <div class="side-title">Menu</div>
+    <button class="nav-btn active" data-page="Home" onclick="showPage('Home')"><span class="nav-icon">🏠</span><span>Home</span></button>
+    <button class="nav-btn" data-page="Friends" onclick="showPage('Friends')"><span class="nav-icon">👥</span><span>Friends</span></button>
+    <button class="nav-btn" data-page="Messages" onclick="showPage('Messages')"><span class="nav-icon">💬</span><span>Messenger</span></button>
+    <button class="nav-btn" data-page="Notifications" onclick="showPage('Notifications')"><span class="nav-icon">🔔</span><span>Notifications</span><span id="notificationBadge" class="nav-badge hidden">0</span></button>
+    <button class="nav-btn" data-page="Reels" onclick="showPage('Reels')"><span class="nav-icon">🎬</span><span>Reels</span></button>
+    <button class="nav-btn" data-page="Groups" onclick="showPage('Groups')"><span class="nav-icon">👨‍👩‍👧</span><span>Groups</span></button>
+    <button class="nav-btn" data-page="Profile" onclick="showPage('Profile')"><span class="nav-icon">👤</span><span>Profile</span></button>
+    <button class="nav-btn" data-page="Settings" onclick="showPage('Settings')"><span class="nav-icon">⚙️</span><span>Settings</span></button>
+  </aside>
 
-<main>
-<section id="Home">
+  <main>
+    <section id="Home" class="section active">
+      <div class="card">
+        <div class="section-heading"><h2>Stories</h2><span class="tiny muted">Visible for 24 hours</span></div>
+        <div id="storyList" class="stories"></div>
+        <input id="storyFile" type="file" accept="image/*,video/*" hidden onchange="addStoryFromFile(event)">
+      </div>
+      <div class="card">
+        <div class="row"><img id="composerAvatar" class="avatar" src="https://www.gravatar.com/avatar/?d=mp" alt="Your profile"><div><b id="composerName">What's on your mind?</b><div class="tiny muted">Share an update with your community</div></div></div>
+        <textarea id="postText" class="field" placeholder="What would you like to share?"></textarea>
+        <div class="composer-actions">
+          <label class="file-label">📷 Photo / 🎥 Video <input id="postFile" type="file" accept="image/*,video/*"></label>
+          <select id="postPrivacy" class="field" style="width:auto;padding:9px"><option value="Public">🌍 Public</option><option value="Friends">👥 Friends</option><option value="Only me">🔒 Only me</option></select>
+          <button class="primary" style="margin-left:auto" onclick="publishPost()">Publish Post</button>
+        </div><div id="postFileName" class="tiny muted"></div>
+      </div>
+      <div id="feed"></div>
+    </section>
 
-<div class="card">
-<h3>Stories</h3>
-<div class="story-list" id="storyList"></div>
-<button class="primary" onclick="addStory()">➕ Add Story</button>
-<input id="storyImage" type="file" accept="image/*" hidden>
+    <section id="Friends" class="section">
+      <div class="card"><div class="section-heading"><h2>👥 Friends</h2></div><input id="peopleSearch" class="field" placeholder="Search people by name or email" oninput="renderPeople()"><p class="tiny muted">Search finds profiles that have signed in on this same browser. A real shared people directory needs a backend.</p></div>
+      <div class="card"><h3>Friend Requests</h3><div id="friendRequests"></div></div>
+      <div class="card"><h3>People You May Know</h3><div id="peopleList" class="grid-cards"></div></div>
+      <div class="card"><h3>Your Friends</h3><div id="friendsList" class="grid-cards"></div></div>
+    </section>
+
+    <section id="Messages" class="section">
+      <div class="card"><div class="section-heading"><h2>💬 Messenger</h2><span class="tiny muted">Local demo chat</span></div>
+        <div class="chat-layout"><div id="chatList" class="chat-list"></div><div class="chat-window"><div id="chatTitle" class="between"><b>Select a friend</b></div><div id="messageList" class="messages"><div class="empty">Choose a friend to open a conversation.</div></div><form class="message-compose" onsubmit="sendMessage(event)"><input id="messageInput" class="field" placeholder="Write a message…" autocomplete="off"><button class="primary" type="submit">Send</button></form></div></div>
+      </div>
+    </section>
+
+    <section id="Notifications" class="section"><div class="card"><div class="section-heading"><h2>🔔 Notifications</h2><button class="small" onclick="markNotificationsRead()">Mark all read</button></div><div id="notificationList"></div></div></section>
+
+    <section id="Reels" class="section"><div class="card"><div class="section-heading"><h2>🎬 Reels</h2><label class="file-label">＋ Add Reel <input id="reelFile" type="file" accept="video/*" hidden onchange="addReel(event)"></label></div><p class="tiny muted">Short videos saved on this device in this demo.</p></div><div id="reelFeed"></div></section>
+
+    <section id="Groups" class="section">
+      <div class="card"><div class="section-heading"><h2>👨‍👩‍👧 Groups</h2><button class="primary" onclick="createGroup()">＋ Create Group</button></div><p class="tiny muted">Create a community or join groups saved in this browser.</p></div><div id="groupsList" class="grid-cards"></div>
+    </section>
+
+    <section id="Profile" class="section">
+      <div class="card">
+        <div id="profileCover" class="profile-cover"><img id="coverImage" class="hidden" alt="Cover photo"></div>
+        <div class="between" style="margin-top:9px"><span class="tiny muted">Your profile</span><label class="file-label">🖼️ Change Cover <input id="coverFile" type="file" accept="image/*" hidden onchange="changeProfileMedia(event,'cover')"></label></div>
+        <div class="profile-info"><img id="profileAvatar" class="avatar" src="https://www.gravatar.com/avatar/?d=mp" alt="Profile photo"><label class="file-label">📷 Change Photo <input id="avatarFile" type="file" accept="image/*" hidden onchange="changeProfileMedia(event,'avatar')"></label></div>
+        <label class="tiny muted" for="profileName">Display Name</label><input id="profileName" class="field" maxlength="50" placeholder="Your name" style="margin:5px 0 12px">
+        <label class="tiny muted" for="profileBio">Bio</label><textarea id="profileBio" class="field" maxlength="220" placeholder="Write a little about yourself…" style="margin:5px 0 12px;min-height:65px"></textarea>
+        <button class="primary" onclick="saveProfile()">💾 Save Profile</button><span id="profileStatus" class="tiny muted" style="margin-left:10px"></span>
+      </div>
+      <div class="card"><h3>Your Posts</h3><div id="myPosts"></div></div>
+    </section>
+
+    <section id="Settings" class="section">
+      <div class="card"><h2>⚙️ Settings</h2><div class="between" style="padding:10px 0"><div><b>Dark Mode</b><div class="tiny muted">Change the appearance of Friendora</div></div><button onclick="toggleDark()">Toggle 🌙</button></div><hr style="border:0;border-top:1px solid var(--line)">
+        <div style="padding:10px 0"><b>Post privacy default</b><p class="tiny muted">Choose the default audience for new posts.</p><select id="defaultPrivacy" class="field" style="max-width:230px" onchange="saveSettings()"><option>Public</option><option>Friends</option><option>Only me</option></select></div>
+        <hr style="border:0;border-top:1px solid var(--line)"><div style="padding:10px 0"><b>Account</b><p id="accountEmail" class="tiny muted">Not signed in</p><button class="danger" onclick="logout()">Sign Out</button></div>
+      </div>
+      <div class="card"><h3>About this version</h3><p class="muted">This is a browser-based prototype. Posts, stories, groups and chats are stored on this device. They are not shared with other users or devices yet.</p></div>
+    </section>
+  </main>
+
+  <aside class="rightbar">
+    <div class="card"><h3 style="margin:0 0 9px">🌟 Trending</h3><div id="trendingList"><span class="muted tiny">No hashtags yet.</span></div></div>
+    <div class="card"><h3 style="margin:0 0 8px">🟢 Online Friends</h3><div id="onlineFriends"><span class="muted tiny">Sign in and add friends to see them here.</span></div></div>
+    <div class="card"><h3 style="margin:0 0 8px">About Friendora</h3><p class="tiny muted">A place to share moments, connect with people and build communities.</p></div>
+  </aside>
 </div>
+<div class="footer">© 2026 Friendora · Social World</div>
 
-<div class="card">
-<div class="user-area">
-<img id="postAvatar" class="avatar" src="https://www.gravatar.com/avatar/?d=mp">
-<b id="postPrompt">What's on your mind?</b>
-</div>
-<textarea id="postText" placeholder="Share something..."></textarea>
-<input id="postPhoto" type="file" accept="image/*">
-<br><br>
-<button class="primary" onclick="createPost()">Publish Post</button>
-</div>
-
-<div id="feed"></div>
-</section>
-
-<section id="Profile" class="hidden">
-<div class="card">
-<h2>👤 My Profile</h2>
-<img id="profileAvatar" class="avatar" src="https://www.gravatar.com/avatar/?d=mp">
-<br><br>
-<button onclick="document.getElementById('profilePhoto').click()">📷 Change Photo</button>
-<input id="profilePhoto" type="file" accept="image/*" hidden>
-<br><br>
-<label>Display Name</label><br><br>
-<input id="username" placeholder="Your name">
-<br><br>
-<button class="primary" onclick="saveProfile()">💾 Save Profile</button>
-<p id="profileStatus"></p>
-</div>
-</section>
-
-<section id="Friends" class="hidden">
-<div class="card"><h2>👥 Friends</h2><p>Connect with your friends.</p></div>
-</section>
-
-<section id="Messages" class="hidden">
-<div class="card"><h2>💬 Messenger</h2><p>Online messaging needs a database.</p></div>
-</section>
-
-<section id="Settings" class="hidden">
-<div class="card">
-<h2>⚙️ Settings</h2>
-<button onclick="toggleDark()">Toggle Dark Mode</button>
-<br><br>
-<button onclick="logout()">Sign Out</button>
-</div>
-</section>
-</main>
-</div>
-
-<footer>© 2026 Friendora · Social World</footer>
+<div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="modal-close" onclick="closeModal()">✕</button><div id="modalContent"></div></div></div>
+<div id="toast" class="toast" role="status"></div>
 
 <script>
-const GOOGLE_CLIENT_ID="1089638307515-6fesa4odu3ciliobp9cipaq52hvdh7ru.apps.googleusercontent.com";
+'use strict';
+const GOOGLE_CLIENT_ID = '1089638307515-6fesa4odu3ciliobp9cipaq52hvdh7ru.apps.googleusercontent.com';
+const STORAGE_KEY = 'friendora_v3_state';
+const MEDIA_DB = 'friendora_media_v1';
+let currentUser = null;
+let state = {profiles:{},posts:[],stories:[],friends:[],requests:[],messages:[],notifications:[],reels:[],groups:[],settings:{dark:false,defaultPrivacy:'Public'}};
+let selectedChat = '';
+let objectUrls = [];
+let dbPromise;
 
-let currentUser=null;
-let profile={name:"",picture:""};
-let stories=[];
-let posts=[];
+function clone(obj){return JSON.parse(JSON.stringify(obj));}
+function uid(){return 'f_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8);}
+function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function safeImage(url){return /^https:\/\/lh3\.googleusercontent\.com\//.test(url||'') ? url : 'https://www.gravatar.com/avatar/?d=mp';}
+function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2600);}
+function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));return true;}catch(e){toast('Browser storage is full. Remove some large posts or media.');return false;}}
+function loadState(){try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(saved&&typeof saved==='object')state={...state,...saved,profiles:saved.profiles||{},posts:saved.posts||[],stories:saved.stories||[],friends:saved.friends||[],requests:saved.requests||[],messages:saved.messages||[],notifications:saved.notifications||[],reels:saved.reels||[],groups:saved.groups||[],settings:{...state.settings,...(saved.settings||{})}};}catch(e){console.warn('Could not read Friendora data',e);}state.stories=state.stories.filter(s=>s.expiresAt>Date.now());}
+function db(){if(!dbPromise){dbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open(MEDIA_DB,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('files'))d.createObjectStore('files',{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}return dbPromise;}
+async function saveMedia(blob,name){const d=await db();const id=uid();await new Promise((resolve,reject)=>{const tx=d.transaction('files','readwrite');tx.objectStore('files').put({id,blob,name:name||'media'});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});return id;}
+async function getMediaURL(id){if(!id)return '';try{const d=await db();const item=await new Promise((resolve,reject)=>{const req=d.transaction('files','readonly').objectStore('files').get(id);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});if(!item)return '';const url=URL.createObjectURL(item.blob);objectUrls.push(url);return url;}catch(e){return '';}}
+function clearObjectUrls(){objectUrls.forEach(URL.revokeObjectURL);objectUrls=[];}
+function compressImage(file,max=1000){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(reader.error);reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error('Image could not be opened'));img.onload=()=>{const scale=Math.min(1,max/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Image compression failed')),'image/jpeg',.78);};img.src=reader.result;};reader.readAsDataURL(file);});}
+function me(){return currentUser?state.profiles[currentUser.email]:null;}
+function requireLogin(){if(!currentUser){toast('আগে Google দিয়ে Sign In করো।');return false;}return true;}
+function addNotification(email,type,text,fromName){state.notifications.unshift({id:uid(),email,type,text,fromName,createdAt:Date.now(),read:false});state.notifications=state.notifications.slice(0,100);saveState();renderNotificationBadge();}
+function displayTime(time){return new Date(time).toLocaleString();}
+function renderAuth(){const area=document.getElementById('authArea');if(!currentUser){area.innerHTML='<div id="googleButton"></div><span class="login-note">Sign in to post</span>';initializeGoogle();return;}const p=me();area.innerHTML=`<img id="headerAvatar" src="${escapeHTML(p?.avatarUrl||safeImage(currentUser.picture))}" alt=""><b>${escapeHTML(p?.name||currentUser.name)}</b><button class="small" onclick="logout()">Logout</button>`;if(p?.avatarMediaId)getMediaURL(p.avatarMediaId).then(url=>{const img=document.getElementById('headerAvatar');if(img&&url)img.src=url;});}
+function initializeGoogle(){if(currentUser)return;if(!window.google?.accounts?.id){setTimeout(initializeGoogle,450);return;}try{google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:handleGoogleLogin,auto_select:false});const target=document.getElementById('googleButton');if(target){target.innerHTML='';google.accounts.id.renderButton(target,{theme:document.body.classList.contains('dark')?'filled_black':'outline',size:'large',shape:'pill',text:'signin_with'});}}catch(e){console.warn('Google sign-in initialization failed',e);}}
+function handleGoogleLogin(response){try{const part=response.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');const payload=JSON.parse(decodeURIComponent(escape(atob(part.padEnd(Math.ceil(part.length/4)*4,'=')))));if(!payload.email)throw new Error('No email in sign-in response');currentUser={name:payload.name||'Friendora User',email:payload.email.toLowerCase(),picture:payload.picture||''};if(!state.profiles[currentUser.email])state.profiles[currentUser.email]={email:currentUser.email,name:currentUser.name,bio:'',avatarUrl:safeImage(currentUser.picture),avatarMediaId:'',coverMediaId:'',createdAt:Date.now()};else if(!state.profiles[currentUser.email].avatarUrl)state.profiles[currentUser.email].avatarUrl=safeImage(currentUser.picture);saveState();afterLogin();}catch(e){console.error(e);toast('Google Login failed. Check your OAuth client configuration.');}}
+function afterLogin(){renderAuth();renderProfile();renderHome();renderAll();document.getElementById('accountEmail').textContent=currentUser.email;toast('Welcome to Friendora, '+(me()?.name||currentUser.name)+'!');}
+function logout(){currentUser=null;selectedChat='';if(window.google?.accounts?.id)google.accounts.id.disableAutoSelect();renderAuth();renderAll();document.getElementById('accountEmail').textContent='Not signed in';showPage('Home');toast('Signed out.');}
+function showPage(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='Friends')renderPeople();if(id==='Messages')renderChats();if(id==='Notifications')renderNotifications();if(id==='Reels')renderReels();if(id==='Groups')renderGroups();if(id==='Profile')renderProfile();if(id==='Home')renderHome();window.scrollTo({top:0,behavior:'smooth'});}
+function toggleDark(){state.settings.dark=!state.settings.dark;document.body.classList.toggle('dark',state.settings.dark);document.getElementById('themeButton').textContent=state.settings.dark?'☀️':'🌙';saveState();}
+function renderProfile(){const p=me();if(!p){document.getElementById('composerName').textContent='Sign in to share a post';return;}document.getElementById('profileName').value=p.name||'';document.getElementById('profileBio').value=p.bio||'';document.getElementById('composerName').textContent=p.name||'What’s on your mind?';document.getElementById('accountEmail').textContent=currentUser.email;const img=p.avatarMediaId?null:p.avatarUrl; if(img){document.getElementById('profileAvatar').src=safeImage(img);document.getElementById('composerAvatar').src=safeImage(img);}else{getMediaURL(p.avatarMediaId).then(url=>{if(url){document.getElementById('profileAvatar').src=url;document.getElementById('composerAvatar').src=url;}});}if(p.coverMediaId)getMediaURL(p.coverMediaId).then(url=>{const cover=document.getElementById('coverImage');if(url){cover.src=url;cover.classList.remove('hidden');}});else document.getElementById('coverImage').classList.add('hidden');document.getElementById('myPosts').innerHTML=state.posts.filter(x=>x.email===currentUser.email).length?state.posts.filter(x=>x.email===currentUser.email).map(p=>`<div class="group-post">${escapeHTML(p.text||'Media post')} <span class="tiny muted">· ${displayTime(p.createdAt)}</span></div>`).join(''):'<div class="empty">You have not published any posts yet.</div>';}
+function saveProfile(){if(!requireLogin())return;const p=me(),name=document.getElementById('profileName').value.trim(),bio=document.getElementById('profileBio').value.trim();if(!name){toast('Please enter a display name.');return;}p.name=name;p.bio=bio;saveState();document.getElementById('profileStatus').textContent='✅ Saved';document.getElementById('composerName').textContent=name;renderAuth();renderPeople();renderChats();toast('Profile saved on this device.');}
+async function changeProfileMedia(event,kind){if(!requireLogin()){event.target.value='';return;}const file=event.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){toast('Please choose an image file.');event.target.value='';return;}try{const blob=await compressImage(file,kind==='avatar'?700:1400);const id=await saveMedia(blob,file.name);if(kind==='avatar')me().avatarMediaId=id;else me().coverMediaId=id;saveState();renderProfile();renderAuth();toast(kind==='avatar'?'Profile photo updated.':'Cover photo updated.');}catch(e){toast('Could not save that image. Try another one.');}event.target.value='';}
+async function addStoryFromFile(event){if(!requireLogin()){event.target.value='';return;}const file=event.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')&&!file.type.startsWith('video/')){toast('Choose an image or video.');event.target.value='';return;}try{let blob=file;if(file.type.startsWith('image/'))blob=await compressImage(file,900);const mediaId=await saveMedia(blob,file.name);state.stories.unshift({id:uid(),email:currentUser.email,name:me().name,mediaId,mime:blob.type,createdAt:Date.now(),expiresAt:Date.now()+86400000});state.stories=state.stories.slice(0,50);saveState();renderStories();toast('Story published for 24 hours.');}catch(e){toast('Story could not be saved.');}event.target.value='';}
+function renderStories(){const box=document.getElementById('storyList');const active=state.stories.filter(s=>s.expiresAt>Date.now());box.innerHTML=`<div class="story-tile story-add" onclick="document.getElementById('storyFile').click()"><div><strong>＋</strong>Add Story</div></div>`;active.forEach(s=>{const tile=document.createElement('div');tile.className='story-tile';tile.innerHTML=`<span>${escapeHTML(s.name||'Friend')}</span>`;getMediaURL(s.mediaId).then(url=>{if(!url)return;const media=s.mime?.startsWith('video/')?document.createElement('video'):document.createElement('img');media.src=url;if(media.tagName==='VIDEO'){media.muted=true;media.autoplay=true;media.loop=true;}tile.prepend(media);});tile.onclick=()=>viewStory(s.id);box.appendChild(tile);});}
+async function viewStory(id){const s=state.stories.find(x=>x.id===id);if(!s)return;const url=await getMediaURL(s.mediaId);if(!url){toast('Story media is unavailable.');return;}const media=s.mime?.startsWith('video/')?`<video class="story-view-media" src="${url}" controls autoplay playsinline></video>`:`<img class="story-view-media" src="${url}" alt="Story">`;openModal(`<h3>${escapeHTML(s.name)}’s Story</h3>${media}<p class="tiny muted">${displayTime(s.createdAt)}</p>`);}
+async function publishPost(){if(!requireLogin())return;const text=document.getElementById('postText').value.trim(),file=document.getElementById('postFile').files?.[0],privacy=document.getElementById('postPrivacy').value;if(!text&&!file){toast('Write something or choose a photo/video first.');return;}try{let mediaId='',mime='';if(file){let blob=file;if(file.type.startsWith('image/'))blob=await compressImage(file,1400);else if(!file.type.startsWith('video/'))throw new Error('Unsupported file');mediaId=await saveMedia(blob,file.name);mime=blob.type;}const p=me();state.posts.unshift({id:uid(),email:currentUser.email,name:p.name,avatarUrl:p.avatarUrl,avatarMediaId:p.avatarMediaId||'',text,mediaId,mime,privacy,createdAt:Date.now(),likes:[],comments:[]});saveState();document.getElementById('postText').value='';document.getElementById('postFile').value='';document.getElementById('postFileName').textContent='';renderHome();renderProfile();toast('Your post has been published on this device.');}catch(e){console.error(e);toast('Could not publish. Check the file size or format.');}}
+document.getElementById('postFile').addEventListener('change',e=>{document.getElementById('postFileName').textContent=e.target.files?.[0]?.name||'';});
 
-function loadData(){
- try{
- profile=JSON.parse(localStorage.getItem("friendora_profile")||'{"name":"","picture":""}');
- stories=JSON.parse(localStorage.getItem("friendora_stories")||"[]");
- posts=JSON.parse(localStorage.getItem("friendora_posts")||"[]");
- }catch(e){
- profile={name:"",picture:""};
- stories=[];posts=[];
- }
- renderStories();
- renderPosts();
-}
+function postMediaHTML(post){return post.mediaId?'<div class="media-placeholder" data-media="'+escapeHTML(post.mediaId)+'" data-mime="'+escapeHTML(post.mime||'')+'"></div>':'';}
+function renderHome(){renderStories();const feed=document.getElementById('feed');feed.innerHTML='';const visible=state.posts.filter(p=>{if(currentUser&&p.email===currentUser.email)return true;if(p.privacy==='Only me')return false;if(p.privacy==='Friends')return !!currentUser&&state.friends.some(f=>(f.a===currentUser.email&&f.b===p.email)||(f.b===currentUser.email&&f.a===p.email));return true;});if(!visible.length){feed.innerHTML='<div class="card empty">No posts yet. Sign in and share the first update! 🌍</div>';renderTrending();return;}visible.forEach(p=>{const own=currentUser&&p.email===currentUser.email,liked=currentUser&&p.likes?.includes(currentUser.email),card=document.createElement('article');card.className='card';card.innerHTML=`<div class="post-head"><img class="avatar avatar-placeholder" data-avatar-media="${escapeHTML(p.avatarMediaId||'')}" src="${escapeHTML(safeImage(p.avatarUrl))}" alt=""><div><div class="post-name">${escapeHTML(p.name||'Friendora User')}</div><div class="tiny muted">${displayTime(p.createdAt)} · ${escapeHTML(p.privacy||'Public')}</div></div>${own?`<div class="post-menu"><button class="small" onclick="editPost('${p.id}')">Edit</button> <button class="small danger" onclick="deletePost('${p.id}')">Delete</button></div>`:''}</div>${p.text?`<div class="post-text">${escapeHTML(p.text)}</div>`:''}${postMediaHTML(p)}<div class="post-meta"><span>👍 ${p.likes?.length||0} likes</span><span>${p.comments?.length||0} comments</span></div><div class="post-actions"><button class="${liked?'liked':''}" onclick="toggleLike('${p.id}')">👍 ${liked?'Liked':'Like'}</button><button onclick="focusComment('${p.id}')">💬 Comment</button><button onclick="sharePost('${p.id}')">↗ Share</button></div><div id="comments-${p.id}" class="comment-list">${(p.comments||[]).slice(-3).map(c=>`<div class="comment"><b>${escapeHTML(c.name)}:</b> ${escapeHTML(c.text)}</div>`).join('')}<form class="comment-form" onsubmit="addComment(event,'${p.id}')"><input class="field" id="commentInput-${p.id}" placeholder="Write a comment…"><button class="small primary">Send</button></form></div>`;feed.appendChild(card);});hydrateMedia(feed);renderTrending();}
+async function hydrateMedia(container){for(const avatar of container.querySelectorAll('.avatar-placeholder[data-avatar-media]')){const url=await getMediaURL(avatar.dataset.avatarMedia);if(url)avatar.src=url;}for(const slot of container.querySelectorAll('.media-placeholder')){const url=await getMediaURL(slot.dataset.media);if(!url)continue;const media=slot.dataset.mime.startsWith('video/')?document.createElement('video'):document.createElement('img');media.className='post-media';media.src=url;if(media.tagName==='VIDEO'){media.controls=true;media.playsInline=true;}else media.alt='Post attachment';slot.replaceWith(media);}}
+function toggleLike(id){if(!requireLogin())return;const p=state.posts.find(x=>x.id===id);if(!p)return;p.likes=p.likes||[];const i=p.likes.indexOf(currentUser.email);if(i>=0)p.likes.splice(i,1);else{p.likes.push(currentUser.email);if(p.email!==currentUser.email)addNotification(p.email,'like',me().name+' liked your post.',me().name);}saveState();renderHome();}
+function focusComment(id){const input=document.getElementById('commentInput-'+id);input?.focus();}
+function addComment(event,id){event.preventDefault();if(!requireLogin())return;const input=document.getElementById('commentInput-'+id),text=input.value.trim();if(!text)return;const p=state.posts.find(x=>x.id===id);if(!p)return;p.comments=p.comments||[];p.comments.push({email:currentUser.email,name:me().name,text,createdAt:Date.now()});if(p.email!==currentUser.email)addNotification(p.email,'comment',me().name+' commented on your post.',me().name);saveState();renderHome();}
+function editPost(id){const p=state.posts.find(x=>x.id===id);if(!p||!currentUser||p.email!==currentUser.email)return;const next=prompt('Edit your post:',p.text||'');if(next===null)return;p.text=next.trim();saveState();renderHome();toast('Post updated.');}
+function deletePost(id){const p=state.posts.find(x=>x.id===id);if(!p||!currentUser||p.email!==currentUser.email)return;if(!confirm('Delete this post?'))return;state.posts=state.posts.filter(x=>x.id!==id);saveState();renderHome();renderProfile();toast('Post deleted.');}
+async function sharePost(id){const url=location.href.split('#')[0]+'#post-'+encodeURIComponent(id);try{if(navigator.share)await navigator.share({title:'Friendora post',url});else if(navigator.clipboard){await navigator.clipboard.writeText(url);toast('Post link copied.');}else prompt('Copy this link:',url);}catch(e){if(e.name!=='AbortError')toast('Could not share this post.');}}
+function renderTrending(){const count={};state.posts.forEach(p=>(p.text||'').match(/#[\p{L}\p{N}_]+/gu)||[]).forEach(tag=>count[tag]=(count[tag]||0)+1);const sorted=Object.entries(count).sort((a,b)=>b[1]-a[1]).slice(0,6);document.getElementById('trendingList').innerHTML=sorted.length?sorted.map(([tag,n])=>`<button class="trend" onclick="searchTag('${escapeHTML(tag)}')"><b>${escapeHTML(tag)}</b><div class="tiny muted">${n} post${n===1?'':'s'}</div></button>`).join(''):'<span class="muted tiny">Add #hashtags to your posts to see trends.</span>';}
+function searchTag(tag){document.getElementById('globalSearch').value=tag;searchEverywhere();}
+function searchEverywhere(){const q=document.getElementById('globalSearch').value.trim().toLowerCase();if(!q)return;showPage('Friends');document.getElementById('peopleSearch').value=q;renderPeople();const matches=state.posts.filter(p=>(p.text||'').toLowerCase().includes(q));if(matches.length){showPage('Home');document.getElementById('feed').innerHTML='';matches.forEach(p=>{const div=document.createElement('div');div.className='card';div.innerHTML=`<b>${escapeHTML(p.name)}</b><p>${escapeHTML(p.text)}</p>`;document.getElementById('feed').appendChild(div);});}else toast('Showing matching people, if any.');}
+function renderPeople(){const q=(document.getElementById('peopleSearch')?.value||'').toLowerCase();const profiles=Object.values(state.profiles).filter(p=>currentUser&&p.email!==currentUser.email&&((p.name||'').toLowerCase().includes(q)||(p.email||'').toLowerCase().includes(q)));const reqIn=state.requests.filter(r=>currentUser&&r.to===currentUser.email&&r.status==='pending');document.getElementById('friendRequests').innerHTML=reqIn.length?reqIn.map(r=>`<div class="person-card"><div class="row"><img class="avatar" src="${escapeHTML(safeImage(state.profiles[r.from]?.avatarUrl))}"><div><b>${escapeHTML(state.profiles[r.from]?.name||r.from)}</b><div class="tiny muted">Wants to connect</div></div></div><button class="primary small" onclick="acceptRequest('${r.id}')">Accept</button> <button class="small" onclick="declineRequest('${r.id}')">Decline</button></div>`).join(''):'<div class="empty">No new friend requests.</div>';
+const friends=state.friends.filter(f=>currentUser&&(f.a===currentUser.email||f.b===currentUser.email));document.getElementById('friendsList').innerHTML=friends.length?friends.map(f=>{const email=f.a===currentUser.email?f.b:f.a,p=state.profiles[email]||{name:email};return `<div class="person-card"><div class="row"><img class="avatar" src="${escapeHTML(safeImage(p.avatarUrl))}"><div><b>${escapeHTML(p.name||email)}</b><div class="tiny muted">${escapeHTML(email)}</div></div></div><button class="small" onclick="openChat('${escapeHTML(email)}')">💬 Message</button> <button class="small danger" onclick="removeFriend('${escapeHTML(email)}')">Remove</button></div>`;}).join(''):'<div class="empty">Your friends will appear here.</div>';
+const known=profiles.filter(p=>!friends.some(f=>f.a===p.email||f.b===p.email)&&!state.requests.some(r=>r.from===currentUser?.email&&r.to===p.email&&r.status==='pending'));document.getElementById('peopleList').innerHTML=known.length?known.map(p=>`<div class="person-card"><div class="row"><img class="avatar" src="${escapeHTML(safeImage(p.avatarUrl))}"><div><b>${escapeHTML(p.name)}</b><div class="tiny muted">${escapeHTML(p.email)}</div></div></div><button class="primary small" onclick="sendFriendRequest('${escapeHTML(p.email)}')">＋ Add Friend</button></div>`).join(''):'<div class="empty">No matching people found on this device. Ask a friend to sign in on this browser to test the demo.</div>';}
+function sendFriendRequest(email){if(!requireLogin())return;if(email===currentUser.email)return;if(state.requests.some(r=>r.from===currentUser.email&&r.to===email&&r.status==='pending')){toast('Request already sent.');return;}state.requests.push({id:uid(),from:currentUser.email,to:email,status:'pending',createdAt:Date.now()});addNotification(email,'friend',me().name+' sent you a friend request.',me().name);saveState();renderPeople();toast('Friend request sent on this device.');}
+function acceptRequest(id){const r=state.requests.find(x=>x.id===id);if(!r)return;r.status='accepted';state.friends.push({a:r.from,b:r.to,createdAt:Date.now()});addNotification(r.from,'friend',me().name+' accepted your friend request.',me().name);saveState();renderPeople();renderChats();renderOnline();toast('Friend added.');}
+function declineRequest(id){const r=state.requests.find(x=>x.id===id);if(r)r.status='declined';saveState();renderPeople();}
+function removeFriend(email){if(!confirm('Remove this friend?'))return;state.friends=state.friends.filter(f=>!((f.a===currentUser.email&&f.b===email)||(f.b===currentUser.email&&f.a===email)));saveState();renderPeople();renderChats();renderOnline();}
+function friendEmails(){if(!currentUser)return[];return state.friends.filter(f=>f.a===currentUser.email||f.b===currentUser.email).map(f=>f.a===currentUser.email?f.b:f.a);}
+function chatId(email){return [currentUser.email,email].sort().join('|');}
+function renderChats(){const list=document.getElementById('chatList');if(!currentUser){list.innerHTML='<div class="empty">Sign in first.</div>';return;}const emails=friendEmails();list.innerHTML=emails.length?emails.map(email=>{const p=state.profiles[email]||{name:email};return `<button class="chat-person ${selectedChat===email?'selected':''}" onclick="openChat('${escapeHTML(email)}')"><img class="avatar small-avatar" src="${escapeHTML(safeImage(p.avatarUrl))}"><span>${escapeHTML(p.name||email)}</span></button>`;}).join(''):'<div class="empty">Add a friend to start a chat.</div>';if(selectedChat&&!emails.includes(selectedChat))selectedChat='';if(selectedChat)renderMessages();else{document.getElementById('chatTitle').innerHTML='<b>Select a friend</b>';document.getElementById('messageList').innerHTML='<div class="empty">Choose a friend to open a conversation.</div>';}}
+function openChat(email){if(!requireLogin())return;selectedChat=email;showPage('Messages');renderChats();renderMessages();}
+function renderMessages(){if(!selectedChat)return;const p=state.profiles[selectedChat]||{name:selectedChat};document.getElementById('chatTitle').innerHTML=`<div class="row"><img class="avatar small-avatar" src="${escapeHTML(safeImage(p.avatarUrl))}"><b>${escapeHTML(p.name||selectedChat)}</b></div>`;const id=chatId(selectedChat),msgs=state.messages.filter(m=>m.chatId===id);const box=document.getElementById('messageList');box.innerHTML=msgs.length?msgs.map(m=>`<div class="bubble ${m.from===currentUser.email?'mine':''}">${escapeHTML(m.text)}<div class="tiny muted" style="margin-top:4px">${new Date(m.createdAt).toLocaleTimeString()}</div></div>`).join(''):'<div class="empty">No messages yet. Say hello!</div>';box.scrollTop=box.scrollHeight;}
+function sendMessage(event){event.preventDefault();if(!requireLogin())return;if(!selectedChat){toast('Select a friend first.');return;}const input=document.getElementById('messageInput'),text=input.value.trim();if(!text)return;state.messages.push({id:uid(),chatId:chatId(selectedChat),from:currentUser.email,text,createdAt:Date.now()});addNotification(selectedChat,'message','You received a message from '+me().name+'.',me().name);saveState();input.value='';renderMessages();}
+function renderNotifications(){if(!currentUser){document.getElementById('notificationList').innerHTML='<div class="empty">Sign in to see notifications.</div>';return;}const list=state.notifications.filter(n=>n.email===currentUser.email);document.getElementById('notificationList').innerHTML=list.length?list.map(n=>`<div class="notification"><div class="notif-icon">${n.type==='like'?'👍':n.type==='comment'?'💬':n.type==='friend'?'👥':'✉️'}</div><div><b>${escapeHTML(n.fromName||'Friendora')}</b> ${escapeHTML(n.text)}<div class="tiny muted">${displayTime(n.createdAt)} ${n.read?'':'· New'}</div></div></div>`).join(''):'<div class="empty">You are all caught up.</div>';}
+function renderNotificationBadge(){const count=currentUser?state.notifications.filter(n=>n.email===currentUser.email&&!n.read).length:0;const badge=document.getElementById('notificationBadge');badge.textContent=count;badge.classList.toggle('hidden',!count);}
+function markNotificationsRead(){if(!currentUser)return;state.notifications.filter(n=>n.email===currentUser.email).forEach(n=>n.read=true);saveState();renderNotifications();renderNotificationBadge();}
+async function addReel(event){if(!requireLogin()){event.target.value='';return;}const file=event.target.files?.[0];if(!file)return;if(!file.type.startsWith('video/')){toast('Choose a video file.');event.target.value='';return;}try{const id=await saveMedia(file,file.name);state.reels.unshift({id:uid(),email:currentUser.email,name:me().name,mediaId:id,mime:file.type,createdAt:Date.now(),likes:[]});saveState();renderReels();toast('Reel added on this device.');}catch(e){toast('Could not save this video.');}event.target.value='';}
+async function renderReels(){const box=document.getElementById('reelFeed');box.innerHTML=state.reels.length?'':'<div class="card empty">No reels yet. Add a short video to get started.</div>';for(const r of state.reels){const url=await getMediaURL(r.mediaId);if(!url)continue;const card=document.createElement('div');card.className='card';card.innerHTML=`<div class="post-head"><b>${escapeHTML(r.name)}</b><span class="tiny muted">${displayTime(r.createdAt)}</span></div><video class="reel-video" src="${url}" controls playsinline></video><div class="post-actions"><button onclick="likeReel('${r.id}')">👍 ${r.likes?.length||0} Like</button><button onclick="sharePost('${r.id}')">↗ Share</button></div>`;box.appendChild(card);}}
+function likeReel(id){if(!requireLogin())return;const r=state.reels.find(x=>x.id===id);if(!r)return;r.likes=r.likes||[];const i=r.likes.indexOf(currentUser.email);if(i>=0)r.likes.splice(i,1);else r.likes.push(currentUser.email);saveState();renderReels();}
+function createGroup(){if(!requireLogin())return;const name=prompt('Group name:');if(!name||!name.trim())return;const description=prompt('What is this group about?')||'';state.groups.unshift({id:uid(),name:name.trim().slice(0,60),description:description.slice(0,220),owner:currentUser.email,members:[currentUser.email],posts:[],createdAt:Date.now()});saveState();renderGroups();toast('Group created.');}
+function renderGroups(){const box=document.getElementById('groupsList');if(!state.groups.length){box.innerHTML='<div class="card empty">No groups yet. Create the first community!</div>';return;}box.innerHTML=state.groups.map(g=>{const joined=currentUser&&g.members.includes(currentUser.email);return `<div class="group-card"><h3 style="margin:0 0 5px">👨‍👩‍👧 ${escapeHTML(g.name)}</h3><p class="tiny muted">${escapeHTML(g.description||'No description')}</p><div class="tiny muted">${g.members.length} member${g.members.length===1?'':'s'}</div>${joined?`<button class="small" onclick="groupPost('${g.id}')">＋ Write group post</button>`:`<button class="small primary" onclick="joinGroup('${g.id}')">Join Group</button>`}<div>${(g.posts||[]).slice(0,3).map(p=>`<div class="group-post"><b>${escapeHTML(p.name)}:</b> ${escapeHTML(p.text)}</div>`).join('')}</div></div>`;}).join('');}
+function joinGroup(id){if(!requireLogin())return;const g=state.groups.find(x=>x.id===id);if(g&&!g.members.includes(currentUser.email)){g.members.push(currentUser.email);saveState();renderGroups();toast('You joined '+g.name+'.');}}
+function groupPost(id){if(!requireLogin())return;const g=state.groups.find(x=>x.id===id);if(!g||!g.members.includes(currentUser.email))return;const text=prompt('Write a post for '+g.name+':');if(!text||!text.trim())return;g.posts.unshift({email:currentUser.email,name:me().name,text:text.trim(),createdAt:Date.now()});saveState();renderGroups();}
+function renderOnline(){const box=document.getElementById('onlineFriends');const friends=friendEmails();box.innerHTML=friends.length?friends.map(email=>{const p=state.profiles[email]||{name:email};return `<div class="online-row"><img src="${escapeHTML(safeImage(p.avatarUrl))}"><span>${escapeHTML(p.name||email)} <span class="tiny muted">· friend</span></span></div>`;}).join(''):'<span class="muted tiny">Add friends to see them here.</span>';}
+function saveSettings(){state.settings.defaultPrivacy=document.getElementById('defaultPrivacy').value;document.getElementById('postPrivacy').value=state.settings.defaultPrivacy;saveState();toast('Settings saved.');}
+function renderAll(){renderAuth();renderHome();renderProfile();renderPeople();renderChats();renderNotifications();renderNotificationBadge();renderReels();renderGroups();renderOnline();document.getElementById('defaultPrivacy').value=state.settings.defaultPrivacy||'Public';document.getElementById('postPrivacy').value=state.settings.defaultPrivacy||'Public';}
+function openModal(html){document.getElementById('modalContent').innerHTML=html;document.getElementById('modalBackdrop').classList.add('open');}
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('open');document.getElementById('modalContent').innerHTML='';}
+window.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+window.addEventListener('online',()=>toast('You are online.'));
+window.addEventListener('offline',()=>toast('You are offline. Some features may not work.'));
 
-function initializeGoogle(){
- if(!window.google?.accounts?.id){
- setTimeout(initializeGoogle,500);return;
- }
- google.accounts.id.initialize({
- client_id:GOOGLE_CLIENT_ID,
- callback:handleGoogleLogin
- });
- google.accounts.id.renderButton(
- document.getElementById("googleButton"),
- {theme:"outline",size:"large",shape:"pill"}
- );
-}
-
-function handleGoogleLogin(response){
- try{
- let payload=JSON.parse(atob(response.credential.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));
- currentUser={name:payload.name,email:payload.email,picture:payload.picture};
-
- if(profile.email===currentUser.email){
- // Keep the previously saved custom profile.
- }else{
- profile={name:currentUser.name,picture:currentUser.picture,email:currentUser.email};
- }
-
- updateProfile();
- document.getElementById("authArea").innerHTML=
- `<div class="user-area"><img src="${safeURL(profile.picture)}"><b>${escapeHTML(profile.name)}</b><button onclick="logout()">Logout</button></div>`;
- }catch(e){alert("Google login failed.");}
-}
-
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function safeURL(url){
- return /^data:image\/(jpeg|png|webp);base64,/.test(url||"") || /^https:\/\/lh3\.googleusercontent\.com\//.test(url||"") ? url : "https://www.gravatar.com/avatar/?d=mp";
-}
-
-function updateProfile(){
- document.getElementById("profileAvatar").src=safeURL(profile.picture);
- document.getElementById("postAvatar").src=safeURL(profile.picture);
- document.getElementById("username").value=profile.name||"";
- document.getElementById("postPrompt").textContent=profile.name||"What's on your mind?";
-}
-
-function saveProfile(){
- if(!currentUser){alert("আগে Google দিয়ে Sign In করো।");return;}
- let name=document.getElementById("username").value.trim();
- if(!name){alert("একটি নাম লিখো।");return;}
- profile.name=name;
- try{
- localStorage.setItem("friendora_profile",JSON.stringify(profile));
- updateProfile();
- document.getElementById("authArea").querySelector("b").textContent=name;
- document.getElementById("profileStatus").textContent="✅ Profile saved!";
- }catch(e){alert("Storage full. Try a smaller image.");}
-}
-
-function compressImage(file,max=650){
- return new Promise((resolve,reject)=>{
- let reader=new FileReader();
- reader.onload=()=>{
- let img=new Image();
- img.onload=()=>{
- let scale=Math.min(1,max/Math.max(img.width,img.height));
- let canvas=document.createElement("canvas");
- canvas.width=Math.round(img.width*scale);
- canvas.height=Math.round(img.height*scale);
- canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
- resolve(canvas.toDataURL("image/jpeg",0.65));
- };
- img.onerror=reject;img.src=reader.result;
- };
- reader.onerror=reject;reader.readAsDataURL(file);
- });
-}
-
-document.getElementById("profilePhoto").addEventListener("change",async e=>{
- if(!currentUser){alert("আগে Google দিয়ে Sign In করো।");e.target.value="";return;}
- let file=e.target.files[0];if(!file)return;
- try{
- profile.picture=await compressImage(file,500);
- localStorage.setItem("friendora_profile",JSON.stringify(profile));
- updateProfile();
- document.getElementById("profileStatus").textContent="✅ Photo updated!";
- }catch(err){alert("ছবি আপলোড করা যায়নি। অন্য ছবি চেষ্টা করো।");}
- e.target.value="";
-});
-
-function addStory(){
- if(!currentUser){alert("আগে Sign In করো।");return;}
- document.getElementById("storyImage").click();
-}
-
-document.getElementById("storyImage").addEventListener("change",async e=>{
- let file=e.target.files[0];if(!file)return;
- try{
- let data=await compressImage(file,450);
- stories.unshift({name:profile.name,image:data,time:Date.now()});
- stories=stories.slice(0,10);
- localStorage.setItem("friendora_stories",JSON.stringify(stories));
- renderStories();
- }catch(err){alert("Story তৈরি করা যায়নি।");}
- e.target.value="";
-});
-
-function renderStories(){
- let box=document.getElementById("storyList");
- box.innerHTML="";
- stories.forEach(s=>{
- let d=document.createElement("div");
- d.className="story";
- let img=document.createElement("img");img.src=s.image;
- d.appendChild(img);
- d.onclick=()=>window.open(s.image,"_blank");
- box.appendChild(d);
- });
-}
-
-function createPost(){
- if(!currentUser){alert("আগে Sign In করো।");return;}
- let text=document.getElementById("postText").value.trim();
- let file=document.getElementById("postPhoto").files[0];
- if(!text&&!file){alert("লেখা বা ছবি যোগ করো।");return;}
- Promise.resolve(file?compressImage(file,700):"").then(image=>{
- posts.unshift({name:profile.name,text,image});
- try{
- localStorage.setItem("friendora_posts",JSON.stringify(posts));
- renderPosts();
- document.getElementById("postText").value="";
- document.getElementById("postPhoto").value="";
- }catch(e){alert("Storage full. Try a smaller photo.");}
- });
-}
-
-function renderPosts(){
- let feed=document.getElementById("feed");feed.innerHTML="";
- posts.forEach(p=>{
- let card=document.createElement("div");card.className="card";
- let b=document.createElement("b");b.textContent="👤 "+p.name;
- let para=document.createElement("p");para.textContent=p.text;
- card.append(b,para);
- if(p.image){
- let img=document.createElement("img");img.src=p.image;img.className="post-image";card.append(img);
- }
- feed.append(card);
- });
-}
-
-function show(name){
- document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
- document.getElementById(name).classList.remove("hidden");
-}
-function toggleDark(){document.body.classList.toggle("dark");}
-function logout(){
- currentUser=null;
- google.accounts.id.disableAutoSelect();
- document.getElementById("authArea").innerHTML='<div id="googleButton"></div>';
- initializeGoogle();
-}
-
-loadData();
-window.addEventListener("load",initializeGoogle);
+loadState();document.body.classList.toggle('dark',!!state.settings.dark);document.getElementById('themeButton').textContent=state.settings.dark?'☀️':'🌙';renderAll();window.addEventListener('load',initializeGoogle);
 </script>
 </body>
 </html>
