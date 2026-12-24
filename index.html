@@ -1,465 +1,301 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Friendora - Social World</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-
 <style>
 *{box-sizing:border-box}
-:root{--bg:#f0f2f5;--card:white;--text:#17202a;--blue:#1877f2;--muted:#777}
-body.dark{--bg:#15191f;--card:#222831;--text:#f4f4f4;--muted:#bbb}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{min-height:62px;background:var(--card);display:flex;align-items:center;justify-content:space-between;padding:10px 4%;position:sticky;top:0;z-index:10;box-shadow:0 1px 5px #0002;gap:10px;flex-wrap:wrap}
-.logo{font-size:25px;font-weight:bold;color:var(--blue)}
-.search{padding:11px;border:0;border-radius:25px;background:var(--bg);color:var(--text);width:220px}
-button{cursor:pointer;border:0;border-radius:9px;padding:10px;background:var(--bg);color:var(--text);font-weight:bold}
-button:hover{filter:brightness(.94)}
-.layout{display:grid;grid-template-columns:230px minmax(300px,650px) 230px;gap:20px;max-width:1200px;margin:20px auto;padding:0 12px}
-.card{background:var(--card);border-radius:12px;padding:15px;margin-bottom:15px}
-.side button{display:block;width:100%;text-align:left;margin:5px 0;background:transparent;font-size:15px}
-.story-list{display:flex;gap:10px;overflow:auto}
-.story{min-width:90px;height:135px;border-radius:12px;background:linear-gradient(140deg,#1877f2,#9b59b6);color:white;display:flex;align-items:end;padding:9px;font-weight:bold}
-.avatar{width:40px;height:40px;border-radius:50%;background:#dbeafe;display:inline-flex;align-items:center;justify-content:center;font-size:22px;object-fit:cover}
-.row{display:flex;align-items:center;gap:10px}
-textarea{width:100%;border:0;background:var(--bg);color:var(--text);padding:12px;border-radius:10px;resize:vertical}
-.post{line-height:1.5}
-.post-image{width:100%;max-height:350px;object-fit:cover;border-radius:10px;margin-top:10px}
-.actions{display:flex;justify-content:space-around;border-top:1px solid #8883;margin-top:12px;padding-top:10px}
-.actions button{background:transparent;flex:1}
-.actions button.liked{color:#1877f2}
-.comment{padding:9px;background:var(--bg);border-radius:10px;margin:7px 0}
+body{margin:0;background:#f0f2f5;color:#222;font-family:Arial}
+body.dark{background:#171b22;color:white}
+header{background:white;padding:15px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dark header,.dark .card{background:#252b35;color:white}
+.logo{font-size:24px;color:#1877f2;font-weight:bold}
+button{border:0;padding:10px 14px;border-radius:8px;cursor:pointer;background:#e7eaf0;color:#222;font-weight:bold}
+.primary{background:#1877f2;color:white}
+.layout{max-width:1100px;margin:20px auto;display:grid;grid-template-columns:200px 1fr;gap:18px;padding:10px}
+.card{background:white;padding:16px;border-radius:12px;margin-bottom:15px}
+.side button{display:block;width:100%;margin:5px 0;text-align:left}
 .hidden{display:none!important}
-input{max-width:100%;padding:10px;border-radius:8px;border:1px solid #8885;background:var(--bg);color:var(--text)}
-.primary{background:var(--blue);color:white}
-footer{text-align:center;color:var(--muted);padding:20px}
-#googleButton{margin:12px 0}
+input,textarea{padding:12px;border:1px solid #ddd;border-radius:8px;max-width:100%;background:transparent;color:inherit}
+textarea{width:100%;margin:10px 0}
+.avatar{width:85px;height:85px;border-radius:50%;object-fit:cover}
 .user-area{display:flex;align-items:center;gap:8px}
-.user-area img{width:35px;height:35px;border-radius:50%}
-.user-area span{font-weight:bold;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.profile-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
-@media(max-width:850px){.layout{grid-template-columns:1fr;max-width:650px}.left,.right{display:none}.search{width:130px}}
-@media(max-width:420px){header{padding:8px}.logo{font-size:19px}.search{width:105px}}
+.user-area img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.story-list{display:flex;gap:10px;overflow-x:auto}
+.story{min-width:100px;height:145px;border-radius:12px;background:linear-gradient(140deg,#1877f2,#9b59b6);color:white;display:flex;align-items:end;justify-content:center;padding:10px;cursor:pointer;overflow:hidden}
+.story img{width:100%;height:100%;object-fit:cover}
+.story-card{position:relative}
+.post-image{max-width:100%;width:100%;border-radius:10px;margin-top:10px}
+.actions{display:flex;gap:8px;margin-top:12px}
+footer{text-align:center;padding:20px;color:#888}
+@media(max-width:650px){.layout{grid-template-columns:1fr}.side{display:none}}
 </style>
 </head>
-
 <body>
 
 <header>
 <div class="logo">🌐 Friendora</div>
-<input class="search" id="search" placeholder="🔍 Search..." oninput="searchPosts()">
 <div id="authArea"><div id="googleButton"></div></div>
 <button onclick="toggleDark()">🌙</button>
 </header>
 
 <div class="layout">
-
-<aside class="side left">
-<div class="card">
+<aside class="side card">
 <h3>Menu</h3>
 <button onclick="show('Home')">🏠 Home</button>
 <button onclick="show('Friends')">👥 Friends</button>
 <button onclick="show('Messages')">💬 Messenger</button>
-<button onclick="show('Notifications')">🔔 Notifications</button>
-<button onclick="show('Reels')">🎬 Reels</button>
-<button onclick="show('Groups')">👨‍👩‍👧 Groups</button>
 <button onclick="show('Profile')">👤 Profile</button>
 <button onclick="show('Settings')">⚙️ Settings</button>
-</div>
 </aside>
 
 <main>
-
 <section id="Home">
+
 <div class="card">
 <h3>Stories</h3>
-<div class="story-list">
-<div class="story">➕ Add Story</div>
-<div class="story">👨 Alex</div>
-<div class="story">👩 Sarah</div>
-<div class="story">🧑 David</div>
-<div class="story">👧 Emma</div>
-</div>
+<div class="story-list" id="storyList"></div>
+<button class="primary" onclick="addStory()">➕ Add Story</button>
+<input id="storyImage" type="file" accept="image/*" hidden>
 </div>
 
 <div class="card">
-<div class="row">
-<img id="postAvatar" class="avatar" alt="Profile" src="https://www.gravatar.com/avatar/?d=mp">
+<div class="user-area">
+<img id="postAvatar" class="avatar" src="https://www.gravatar.com/avatar/?d=mp">
 <b id="postPrompt">What's on your mind?</b>
 </div>
-<textarea id="postText" rows="3" placeholder="Share something with the world..."></textarea>
-<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
-<button onclick="document.getElementById('photo').click()">📷 Photo</button>
-<button onclick="document.getElementById('video').click()">🎥 Video</button>
+<textarea id="postText" placeholder="Share something..."></textarea>
+<input id="postPhoto" type="file" accept="image/*">
+<br><br>
 <button class="primary" onclick="createPost()">Publish Post</button>
 </div>
-<input type="file" id="photo" accept="image/*" hidden>
-<input type="file" id="video" accept="video/*" hidden>
-</div>
 
-<div id="feed">
-<div class="card post">
-<div class="row"><div class="avatar">👨</div><div><b>Alex Johnson</b><br><small>Welcome to Friendora</small></div></div>
-<p>Hello Friendora! Welcome to our social world! 🎉</p>
-<div style="font-size:65px;text-align:center;padding:25px">🌍💙</div>
-<div class="actions">
-<button onclick="like(this)">👍 Like <span>0</span></button>
-<button onclick="comment(this)">💬 Comment</button>
-<button onclick="sharePost()">↗ Share</button>
-</div>
-<div class="comments"></div>
-</div>
+<div id="feed"></div>
+</section>
+
+<section id="Profile" class="hidden">
+<div class="card">
+<h2>👤 My Profile</h2>
+<img id="profileAvatar" class="avatar" src="https://www.gravatar.com/avatar/?d=mp">
+<br><br>
+<button onclick="document.getElementById('profilePhoto').click()">📷 Change Photo</button>
+<input id="profilePhoto" type="file" accept="image/*" hidden>
+<br><br>
+<label>Display Name</label><br><br>
+<input id="username" placeholder="Your name">
+<br><br>
+<button class="primary" onclick="saveProfile()">💾 Save Profile</button>
+<p id="profileStatus"></p>
 </div>
 </section>
 
 <section id="Friends" class="hidden">
-<div class="card"><h2>👥 Friends</h2><p>Find people and connect with them.</p>
-<input placeholder="Search friends...">
-<button class="primary" onclick="alert('Friend requests need a backend.')">Find Friends</button>
-</div>
+<div class="card"><h2>👥 Friends</h2><p>Connect with your friends.</p></div>
 </section>
 
 <section id="Messages" class="hidden">
-<div class="card"><h2>💬 Messenger</h2>
-<p>Conversations</p>
-<p>Real-time messaging requires a connected database.</p>
-<input id="message" placeholder="Write a message...">
-<button class="primary" onclick="alert('Connect a backend to send messages online.')">Send</button>
-</div>
-</section>
-
-<section id="Notifications" class="hidden">
-<div class="card"><h2>🔔 Notifications</h2>
-<p>No new notifications.</p>
-</div>
-</section>
-
-<section id="Reels" class="hidden">
-<div class="card"><h2>🎬 Reels</h2>
-<input type="file" accept="video/*">
-<p>Upload a video to preview it in your browser.</p>
-</div>
-</section>
-
-<section id="Groups" class="hidden">
-<div class="card"><h2>👨‍👩‍👧 Groups</h2>
-<input placeholder="Group name" id="groupName">
-<button class="primary" onclick="createGroup()">Create Group</button>
-<div id="groupsList"></div>
-</div>
-</section>
-
-<section id="Profile" class="hidden">
-<div class="card" style="text-align:center">
-<img id="profileAvatar" class="avatar" style="width:90px;height:90px" alt="Profile" src="https://www.gravatar.com/avatar/?d=mp">
-<h2 id="profileName">Friendora User</h2>
-<p id="profileEmail">Sign in with Google to see your profile.</p>
-<label for="username">Display name</label><br>
-<input id="username" placeholder="Your name" maxlength="60">
-<div class="profile-actions">
-<button class="primary" onclick="saveProfile()">✏️ Save Profile</button>
-<button onclick="resetProfileName()">↩️ Reset Google Name</button>
-</div>
-</div>
+<div class="card"><h2>💬 Messenger</h2><p>Online messaging needs a database.</p></div>
 </section>
 
 <section id="Settings" class="hidden">
 <div class="card">
 <h2>⚙️ Settings</h2>
-<button onclick="toggleDark()">🌙 Toggle Dark Mode</button>
-<p>Friendora Social World</p>
-<p>Version 2.0</p>
-<button onclick="logout()" id="logoutButton" class="hidden">🚪 Sign Out</button>
+<button onclick="toggleDark()">Toggle Dark Mode</button>
+<br><br>
+<button onclick="logout()">Sign Out</button>
 </div>
 </section>
-
 </main>
-
-<aside class="right">
-<div class="card"><h3>🌟 Trending</h3>
-<p>#Friendora</p><p>#Technology</p><p>#Gaming</p><p>#Photography</p>
-</div>
-<div class="card"><h3>🟢 Online Friends</h3>
-<p>👨 Alex</p><p>👩 Sarah</p><p>🧑 David</p>
-</div>
-</aside>
-
 </div>
 
 <footer>© 2026 Friendora · Social World</footer>
 
 <script>
+const GOOGLE_CLIENT_ID="1089638307515-6fesa4odu3ciliobp9cipaq52hvdh7ru.apps.googleusercontent.com";
 
-// Google OAuth Client ID
-const GOOGLE_CLIENT_ID = "1089638307515-6fesa4odu3ciliobp9cipaq52hvdh7ru.apps.googleusercontent.com";
+let currentUser=null;
+let profile={name:"",picture:""};
+let stories=[];
+let posts=[];
 
-let currentUser = null;
-const USER_STORAGE_KEY = "friendora_user_profile_v1";
-
-// Restore saved browser profile
-function restoreLoginState(){
+function loadData(){
  try{
-  const saved = localStorage.getItem(USER_STORAGE_KEY);
-  if(saved){
-   const user = JSON.parse(saved);
-   if(user && user.email && user.name){
-    currentUser = {
-     name: String(user.name),
-     displayName: String(user.displayName || user.name),
-     email: String(user.email),
-     picture: String(user.picture || "")
-    };
-    updateUserUI();
-   }
-  }
- }catch(error){
-  localStorage.removeItem(USER_STORAGE_KEY);
+ profile=JSON.parse(localStorage.getItem("friendora_profile")||'{"name":"","picture":""}');
+ stories=JSON.parse(localStorage.getItem("friendora_stories")||"[]");
+ posts=JSON.parse(localStorage.getItem("friendora_posts")||"[]");
+ }catch(e){
+ profile={name:"",picture:""};
+ stories=[];posts=[];
  }
+ renderStories();
+ renderPosts();
 }
 
 function initializeGoogle(){
- if(currentUser) return;
- if(!window.google || !google.accounts){
-   setTimeout(initializeGoogle,500);
-   return;
+ if(!window.google?.accounts?.id){
+ setTimeout(initializeGoogle,500);return;
  }
-
  google.accounts.id.initialize({
-   client_id: GOOGLE_CLIENT_ID,
-   callback: handleGoogleLogin,
-   auto_select: false
+ client_id:GOOGLE_CLIENT_ID,
+ callback:handleGoogleLogin
  });
-
  google.accounts.id.renderButton(
-   document.getElementById("googleButton"),
-   {theme:"outline",size:"large",shape:"pill",text:"signin_with"}
+ document.getElementById("googleButton"),
+ {theme:"outline",size:"large",shape:"pill"}
  );
 }
 
 function handleGoogleLogin(response){
  try{
-   const parts = response.credential.split(".");
-   const payload = JSON.parse(atob(parts[1].replace(/-/g,"+").replace(/_/g,"/")));
+ let payload=JSON.parse(atob(response.credential.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));
+ currentUser={name:payload.name,email:payload.email,picture:payload.picture};
 
-   currentUser = {
-     name:payload.name || "Friendora User",
-     displayName:payload.name || "Friendora User",
-     email:payload.email || "",
-     picture:payload.picture || ""
-   };
+ if(profile.email===currentUser.email){
+ // Keep the previously saved custom profile.
+ }else{
+ profile={name:currentUser.name,picture:currentUser.picture,email:currentUser.email};
+ }
 
-   if(!currentUser.email){
-    currentUser=null;
-    alert("Google account email was not received. Please try again.");
-    return;
-   }
-
-   localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(currentUser));
-   updateUserUI();
-  }catch(error){
-   alert("Google login could not be completed.");
-  }
+ updateProfile();
+ document.getElementById("authArea").innerHTML=
+ `<div class="user-area"><img src="${safeURL(profile.picture)}"><b>${escapeHTML(profile.name)}</b><button onclick="logout()">Logout</button></div>`;
+ }catch(e){alert("Google login failed.");}
 }
 
-function updateUserUI(){
- if(!currentUser)return;
-
- document.getElementById("authArea").innerHTML = `
- <div class="user-area">
- <img src="${escapeHTML(currentUser.picture)}" alt="Profile">
- <span>${escapeHTML(currentUser.displayName || currentUser.name)}</span>
- <button onclick="show('Profile')">Profile</button>
- <button onclick="logout()">Sign Out</button>
- </div>`;
-
- document.getElementById("profileName").textContent=currentUser.displayName || currentUser.name;
- document.getElementById("profileEmail").textContent=currentUser.email;
- document.getElementById("username").value=currentUser.displayName || currentUser.name;
-
- document.getElementById("postAvatar").src=currentUser.picture;
- document.getElementById("profileAvatar").src=currentUser.picture;
- document.getElementById("postPrompt").textContent=currentUser.displayName || currentUser.name;
- document.getElementById("logoutButton").classList.remove("hidden");
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function safeURL(url){
+ return /^data:image\/(jpeg|png|webp);base64,/.test(url||"") || /^https:\/\/lh3\.googleusercontent\.com\//.test(url||"") ? url : "https://www.gravatar.com/avatar/?d=mp";
 }
 
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,function(c){
-  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+function updateProfile(){
+ document.getElementById("profileAvatar").src=safeURL(profile.picture);
+ document.getElementById("postAvatar").src=safeURL(profile.picture);
+ document.getElementById("username").value=profile.name||"";
+ document.getElementById("postPrompt").textContent=profile.name||"What's on your mind?";
+}
+
+function saveProfile(){
+ if(!currentUser){alert("আগে Google দিয়ে Sign In করো।");return;}
+ let name=document.getElementById("username").value.trim();
+ if(!name){alert("একটি নাম লিখো।");return;}
+ profile.name=name;
+ try{
+ localStorage.setItem("friendora_profile",JSON.stringify(profile));
+ updateProfile();
+ document.getElementById("authArea").querySelector("b").textContent=name;
+ document.getElementById("profileStatus").textContent="✅ Profile saved!";
+ }catch(e){alert("Storage full. Try a smaller image.");}
+}
+
+function compressImage(file,max=650){
+ return new Promise((resolve,reject)=>{
+ let reader=new FileReader();
+ reader.onload=()=>{
+ let img=new Image();
+ img.onload=()=>{
+ let scale=Math.min(1,max/Math.max(img.width,img.height));
+ let canvas=document.createElement("canvas");
+ canvas.width=Math.round(img.width*scale);
+ canvas.height=Math.round(img.height*scale);
+ canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+ resolve(canvas.toDataURL("image/jpeg",0.65));
+ };
+ img.onerror=reject;img.src=reader.result;
+ };
+ reader.onerror=reject;reader.readAsDataURL(file);
  });
 }
 
-function logout(){
- if(window.google && google.accounts){
-   google.accounts.id.disableAutoSelect();
+document.getElementById("profilePhoto").addEventListener("change",async e=>{
+ if(!currentUser){alert("আগে Google দিয়ে Sign In করো।");e.target.value="";return;}
+ let file=e.target.files[0];if(!file)return;
+ try{
+ profile.picture=await compressImage(file,500);
+ localStorage.setItem("friendora_profile",JSON.stringify(profile));
+ updateProfile();
+ document.getElementById("profileStatus").textContent="✅ Photo updated!";
+ }catch(err){alert("ছবি আপলোড করা যায়নি। অন্য ছবি চেষ্টা করো।");}
+ e.target.value="";
+});
+
+function addStory(){
+ if(!currentUser){alert("আগে Sign In করো।");return;}
+ document.getElementById("storyImage").click();
+}
+
+document.getElementById("storyImage").addEventListener("change",async e=>{
+ let file=e.target.files[0];if(!file)return;
+ try{
+ let data=await compressImage(file,450);
+ stories.unshift({name:profile.name,image:data,time:Date.now()});
+ stories=stories.slice(0,10);
+ localStorage.setItem("friendora_stories",JSON.stringify(stories));
+ renderStories();
+ }catch(err){alert("Story তৈরি করা যায়নি।");}
+ e.target.value="";
+});
+
+function renderStories(){
+ let box=document.getElementById("storyList");
+ box.innerHTML="";
+ stories.forEach(s=>{
+ let d=document.createElement("div");
+ d.className="story";
+ let img=document.createElement("img");img.src=s.image;
+ d.appendChild(img);
+ d.onclick=()=>window.open(s.image,"_blank");
+ box.appendChild(d);
+ });
+}
+
+function createPost(){
+ if(!currentUser){alert("আগে Sign In করো।");return;}
+ let text=document.getElementById("postText").value.trim();
+ let file=document.getElementById("postPhoto").files[0];
+ if(!text&&!file){alert("লেখা বা ছবি যোগ করো।");return;}
+ Promise.resolve(file?compressImage(file,700):"").then(image=>{
+ posts.unshift({name:profile.name,text,image});
+ try{
+ localStorage.setItem("friendora_posts",JSON.stringify(posts));
+ renderPosts();
+ document.getElementById("postText").value="";
+ document.getElementById("postPhoto").value="";
+ }catch(e){alert("Storage full. Try a smaller photo.");}
+ });
+}
+
+function renderPosts(){
+ let feed=document.getElementById("feed");feed.innerHTML="";
+ posts.forEach(p=>{
+ let card=document.createElement("div");card.className="card";
+ let b=document.createElement("b");b.textContent="👤 "+p.name;
+ let para=document.createElement("p");para.textContent=p.text;
+ card.append(b,para);
+ if(p.image){
+ let img=document.createElement("img");img.src=p.image;img.className="post-image";card.append(img);
  }
-
- currentUser=null;
- localStorage.removeItem(USER_STORAGE_KEY);
-
- document.getElementById("authArea").innerHTML='<div id="googleButton"></div>';
- document.getElementById("profileName").textContent="Friendora User";
- document.getElementById("username").value="";
- document.getElementById("profileEmail").textContent="Sign in with Google to see your profile.";
- document.getElementById("profileAvatar").src="https://www.gravatar.com/avatar/?d=mp";
- document.getElementById("postAvatar").src="https://www.gravatar.com/avatar/?d=mp";
- document.getElementById("postPrompt").textContent="What's on your mind?";
- document.getElementById("logoutButton").classList.add("hidden");
-
- initializeGoogle();
+ feed.append(card);
+ });
 }
 
 function show(name){
  document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
  document.getElementById(name).classList.remove("hidden");
- window.scrollTo(0,0);
 }
-
-function toggleDark(){
- document.body.classList.toggle("dark");
-}
-
-function like(btn){
- btn.classList.toggle("liked");
- let n=btn.querySelector("span");
- n.textContent=Number(n.textContent)+(btn.classList.contains("liked")?1:-1);
-}
-
-function comment(btn){
- let area=btn.parentElement.nextElementSibling;
- let value=prompt("Write your comment:");
- if(value){
-  let d=document.createElement("div");
-  d.className="comment";
-  d.textContent="👤 "+value;
-  area.appendChild(d);
- }
-}
-
-function sharePost(){
- if(navigator.share){
-  navigator.share({title:"Friendora",text:"Check out Friendora!"});
- }else{
-  navigator.clipboard?.writeText(location.href);
-  alert("Link copied!");
- }
-}
-
-function createPost(){
- if(!currentUser){
-  alert("Please sign in with Google first.");
-  return;
- }
-
- let text=document.getElementById("postText").value.trim();
- let photo=document.getElementById("photo").files[0];
- let video=document.getElementById("video").files[0];
-
- if(!text&&!photo&&!video){
-  alert("Write something or select media first!");
-  return;
- }
-
- let card=document.createElement("div");
- card.className="card post";
-
- let header=document.createElement("b");
- header.textContent="👤 "+(currentUser.displayName || currentUser.name);
- card.appendChild(header);
-
- if(text){
-  let p=document.createElement("p");
-  p.textContent=text;
-  card.appendChild(p);
- }
-
- if(photo){
-  let img=document.createElement("img");
-  img.className="post-image";
-  img.src=URL.createObjectURL(photo);
-  card.appendChild(img);
- }
-
- if(video){
-  let v=document.createElement("video");
-  v.controls=true;
-  v.className="post-image";
-  v.src=URL.createObjectURL(video);
-  card.appendChild(v);
- }
-
- let actions=document.createElement("div");
- actions.className="actions";
- actions.innerHTML='<button onclick="like(this)">👍 Like <span>0</span></button><button onclick="comment(this)">💬 Comment</button><button onclick="sharePost()">↗ Share</button>';
- card.appendChild(actions);
-
- let comments=document.createElement("div");
- comments.className="comments";
- card.appendChild(comments);
-
- document.getElementById("feed").prepend(card);
- document.getElementById("postText").value="";
- document.getElementById("photo").value="";
- document.getElementById("video").value="";
-}
-
-function searchPosts(){
- let q=document.getElementById("search").value.toLowerCase();
- document.querySelectorAll(".post").forEach(p=>{
-  p.style.display=p.innerText.toLowerCase().includes(q)?"":"none";
- });
- show("Home");
-}
-
-function createGroup(){
- let name=document.getElementById("groupName").value.trim();
- if(!name)return;
- let d=document.createElement("div");
- d.className="comment";
- d.textContent="👥 "+name;
- document.getElementById("groupsList").appendChild(d);
- document.getElementById("groupName").value="";
-}
-
-function saveProfile(){
- if(!currentUser){
-  alert("Please sign in with Google first.");
-  return;
- }
-
- let name=document.getElementById("username").value.trim();
-
- if(!name){
-  alert("Please enter a display name.");
-  return;
- }
-
- currentUser.displayName=name;
- localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(currentUser));
- updateUserUI();
-
- alert("Your Friendora display name has been saved in this browser.");
-}
-
-function resetProfileName(){
- if(!currentUser){
-  alert("Please sign in with Google first.");
-  return;
- }
-
- currentUser.displayName=currentUser.name;
- localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(currentUser));
- updateUserUI();
-
- alert("Your Google account name has been restored.");
-}
-
-window.addEventListener("load",()=>{
- restoreLoginState();
+function toggleDark(){document.body.classList.toggle("dark");}
+function logout(){
+ currentUser=null;
+ google.accounts.id.disableAutoSelect();
+ document.getElementById("authArea").innerHTML='<div id="googleButton"></div>';
  initializeGoogle();
-});
+}
 
+loadData();
+window.addEventListener("load",initializeGoogle);
 </script>
 </body>
 </html>
