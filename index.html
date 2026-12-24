@@ -1,292 +1,111 @@
-
-<!DOCTYPE html>
-<html lang="en">
+html = r'''<!DOCTYPE html>
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Friendora - Social World</title>
-
+<title>Friendora — Social World</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f3f8;color:#222}
-header{background:white;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px #ddd;position:sticky;top:0;z-index:5}
-.logo{font-size:25px;font-weight:bold;color:#6654ed}
-input{padding:12px;border:1px solid #ddd;border-radius:12px;outline:none;width:100%;margin:5px 0}
-nav{display:flex;gap:18px}
-nav a{color:#555;text-decoration:none;font-size:14px}
-main{max-width:950px;margin:25px auto;padding:0 12px}
-.card{background:white;border-radius:15px;padding:17px;margin-bottom:18px;box-shadow:0 2px 8px #ddd}
-button{border:0;background:#6654ed;color:white;padding:11px 16px;border-radius:20px;cursor:pointer;margin:4px}
-button:hover{opacity:.85}
-textarea{width:100%;border:1px solid #ddd;border-radius:12px;padding:12px;resize:vertical}
-.stories{display:flex;gap:12px;overflow-x:auto}
-.story{min-width:75px;text-align:center}
-.circle{width:65px;height:65px;border-radius:50%;background:linear-gradient(45deg,#ff8a00,#e52e71,#6654ed);padding:4px;margin:auto}
-.circle div{background:white;border-radius:50%;height:100%;display:grid;place-items:center;font-size:25px}
-.actions{display:flex;justify-content:space-around;margin-top:15px}
-.actions button{background:#f1f0ff;color:#6654ed}
-.video{background:#151515;color:white;border-radius:12px;padding:70px 10px;text-align:center;font-size:22px}
-.profile{text-align:center}
-.avatar{font-size:55px}
-#feed{margin-top:20px}
-#authBox{max-width:500px;margin:25px auto}
-#authMessage{color:#6654ed;overflow-wrap:anywhere}
-#userPanel{display:none}
-.hidden{display:none!important}
-hr{border:0;border-top:1px solid #eee;margin:20px 0}
-@media(max-width:600px){
-header{padding:12px;flex-wrap:wrap;gap:12px}
-nav{width:100%;justify-content:space-around}
-nav a{font-size:12px}
-main{margin:12px auto}
-}
+:root{--bg:#f3f5f9;--card:#fff;--text:#202432;--muted:#778096;--line:#e7eaf1;--brand:#6857e8;--brand2:#8b79ff;--soft:#eeebff;--shadow:0 5px 22px #25304b0d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0}a{color:inherit;text-decoration:none}
+.top{height:68px;position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:0 4%;box-shadow:var(--shadow)}
+.brand{font-size:25px;font-weight:900;color:var(--brand);letter-spacing:-1px;white-space:nowrap}.brand span{color:#ff668c}
+.search{max-width:320px;flex:1;position:relative}.search input{width:100%;border:0;background:var(--bg);border-radius:25px;padding:12px 16px;outline:0}
+.topnav{display:flex;gap:8px;margin:auto}.navbtn,.roundbtn{background:transparent;color:var(--muted);border-radius:13px;padding:10px 18px;font-size:20px}.navbtn.active,.navbtn:hover{background:var(--soft);color:var(--brand)}.roundbtn{background:var(--bg);padding:10px;width:43px;height:43px;display:grid;place-items:center}
+.topright{display:flex;gap:8px;align-items:center}.miniavatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#8c7bff,#ff8eaf);color:white;font-weight:800}
+.layout{max-width:1240px;margin:22px auto;display:grid;grid-template-columns:245px minmax(0,620px) 270px;gap:22px;padding:0 16px}
+.side{position:sticky;top:88px;align-self:start}.sideitem{display:flex;align-items:center;gap:13px;padding:12px;border-radius:12px;font-weight:650}.sideitem:hover{background:var(--soft);color:var(--brand)}.sideicon{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:var(--soft);color:var(--brand);font-size:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:16px;box-shadow:var(--shadow)}
+.stories{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px}.story{min-width:84px;text-align:center;cursor:pointer}.storyring{height:68px;width:68px;margin:0 auto 7px;padding:3px;border-radius:50%;background:linear-gradient(135deg,#ffb34d,#ff4c91,#715bff)}.storyface{height:100%;border:3px solid white;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#d8d3ff,#ffdce7);font-size:28px}.story small{font-weight:650}
+.posttop{display:flex;align-items:center;gap:10px}.avatar{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#b2a8ff,#ffc4d5);font-size:23px}.posttop strong{display:block}.muted{color:var(--muted);font-size:12px}.dots{margin-left:auto;background:transparent;color:var(--muted);font-size:22px}
+.composer{display:flex;gap:12px;align-items:center}.composer input{flex:1;border:0;background:var(--bg);padding:14px 16px;border-radius:24px;outline:0}.composer-actions{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding-top:12px;margin-top:13px}.action{background:transparent;color:var(--muted);padding:8px 10px;border-radius:10px;font-weight:650}.action:hover{background:var(--soft);color:var(--brand)}
+.posttext{white-space:pre-wrap;margin:14px 0}.postvisual{min-height:180px;border-radius:13px;background:linear-gradient(135deg,#7564ed,#f38ab1);display:grid;place-items:center;color:white;font-size:34px;font-weight:900;text-align:center;padding:25px}.counts{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;padding:10px 0;border-bottom:1px solid var(--line)}.postactions{display:flex;justify-content:space-around;padding-top:7px}
+.commentbox{display:flex;gap:8px;margin-top:12px}.commentbox input{flex:1;min-width:0;border:0;background:var(--bg);border-radius:22px;padding:10px 14px}.commentlist p{background:var(--bg);padding:8px 12px;border-radius:12px;margin:8px 0;font-size:13px}
+.sectiontitle{font-size:16px;margin:0 0 13px}.suggest{display:flex;align-items:center;gap:10px;margin:12px 0}.suggest button{margin-left:auto;background:var(--soft);color:var(--brand);border-radius:10px;padding:8px 12px;font-weight:700}
+.rightbox{font-size:13px;color:var(--muted)}.online{width:9px;height:9px;border-radius:50%;background:#27c58a;display:inline-block;margin-right:8px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#25243b;color:#fff;padding:12px 18px;border-radius:12px;display:none;z-index:20}
+.modalback{position:fixed;inset:0;background:#15152588;display:none;align-items:center;justify-content:center;z-index:30;padding:15px}.modal{background:var(--card);padding:22px;border-radius:18px;width:min(450px,100%)}.modal textarea{width:100%;min-height:100px;border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical;background:var(--bg);color:var(--text)}.primary{background:var(--brand);color:white;padding:11px 17px;border-radius:12px;font-weight:750}.secondary{background:var(--soft);color:var(--brand);padding:11px 17px;border-radius:12px;font-weight:750}
+#feedEmpty{display:none;text-align:center;color:var(--muted);padding:30px}
+@media(max-width:1000px){.layout{grid-template-columns:190px minmax(0,620px)}.rightside{display:none}}
+@media(max-width:700px){.top{padding:0 12px;gap:8px;height:60px}.brand{font-size:20px}.search{max-width:none}.topnav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);justify-content:space-around;z-index:15}.navbtn{padding:12px;font-size:18px}.topright .roundbtn{width:36px;height:36px}.layout{display:block;margin:12px auto;padding:0 10px}.leftside{display:none}.card{padding:14px}.composer-actions .action{font-size:12px}.topright .miniavatar{display:none}}
 </style>
 </head>
-
 <body>
-
-<header>
-<div class="logo">💜 Friendora</div>
-<input id="search" placeholder="Search Friendora..." oninput="searchPosts()">
-<nav>
-<a href="#home">🏠 Home</a>
-<a href="#videos">🎬 Videos</a>
-<a href="#profile">👤 Profile</a>
+<header class="top">
+<a class="brand" href="#">friend<span>ora</span></a>
+<div class="search"><input id="searchInput" placeholder="⌕ Friendora-তে খুঁজুন..." oninput="filterPosts()"></div>
+<nav class="topnav">
+<button class="navbtn active" onclick="showToast('Home Feed')">⌂</button>
+<button class="navbtn" onclick="showToast('ভিডিও ফিচারটি ডেমো')">▷</button>
+<button class="navbtn" onclick="showToast('Friends পেজ ডেমো')">♧</button>
+<button class="navbtn" onclick="showToast('Notifications: নতুন নোটিফিকেশন নেই')">♢</button>
 </nav>
+<div class="topright"><button class="roundbtn" onclick="toggleTheme()" title="Theme">◐</button><button class="roundbtn" onclick="showToast('Messenger ডেমো')">✉</button><div class="miniavatar">F</div></div>
 </header>
-
-<!-- LOGIN AND SIGN UP -->
-
-<section class="card" id="authBox">
-<h2>💜 Welcome to Friendora</h2>
-<p>Create your account or login.</p>
-
-<div id="authForms">
-
-<h3>✨ Create Account</h3>
-<input id="signupEmail" type="email" placeholder="Your Email">
-<input id="signupPassword" type="password" placeholder="Password (minimum 6 characters)">
-<button id="signupBtn">Sign Up</button>
-
-<hr>
-
-<h3>🔐 Login</h3>
-<input id="loginEmail" type="email" placeholder="Your Email">
-<input id="loginPassword" type="password" placeholder="Password">
-<button id="loginBtn">Login</button>
-
-</div>
-
-<div id="userPanel">
-<h3>🎉 Welcome to Friendora!</h3>
-<p id="userEmail"></p>
-<button id="logoutBtn">Logout</button>
-</div>
-
-<p id="authMessage" role="status" aria-live="polite"></p>
+<div class="layout">
+<aside class="side leftside">
+<a class="sideitem" href="#"><span class="sideicon">⌂</span> Home Feed</a>
+<a class="sideitem" href="#" onclick="showToast('Profile demo')"><span class="sideicon">♙</span> My Profile</a>
+<a class="sideitem" href="#" onclick="showToast('Friends demo')"><span class="sideicon">♧</span> Friends</a>
+<a class="sideitem" href="#" onclick="showToast('Messenger demo')"><span class="sideicon">✉</span> Messages</a>
+<a class="sideitem" href="#" onclick="showToast('Saved posts demo')"><span class="sideicon">♧</span> Saved</a>
+<a class="sideitem" href="#" onclick="showToast('Groups demo')"><span class="sideicon">▦</span> Groups</a>
+<a class="sideitem" href="#" onclick="showToast('Watch demo')"><span class="sideicon">▷</span> Watch</a>
+<a class="sideitem" href="#" onclick="showToast('Settings demo')"><span class="sideicon">⚙</span> Settings</a>
+<div class="muted" style="padding:12px">Friendora • Social World</div>
+</aside>
+<main>
+<section class="card"><h3 class="sectiontitle">✦ Stories</h3><div class="stories">
+<div class="story" onclick="showToast('Your story composer demo')"><div class="storyring"><div class="storyface">＋</div></div><small>আপনার Story</small></div>
+<div class="story" onclick="showToast('Story খুলছে…')"><div class="storyring"><div class="storyface">😎</div></div><small>Rafi</small></div>
+<div class="story" onclick="showToast('Story খুলছে…')"><div class="storyring"><div class="storyface">🌻</div></div><small>Nila</small></div>
+<div class="story" onclick="showToast('Story খুলছে…')"><div class="storyring"><div class="storyface">🎧</div></div><small>Sam</small></div>
+<div class="story" onclick="showToast('Story খুলছে…')"><div class="storyring"><div class="storyface">🐼</div></div><small>Mimi</small></div>
+<div class="story" onclick="showToast('Story খুলছে…')"><div class="storyring"><div class="storyface">🚀</div></div><small>Arif</small></div>
+</div></section>
+<section class="card">
+<div class="composer"><div class="avatar">F</div><input id="quickPost" placeholder="আজ কী ভাবছো? পোস্ট লেখো..." onclick="openComposer()"></div>
+<div class="composer-actions"><button class="action" onclick="openComposer('photo')">▧ ছবি</button><button class="action" onclick="openComposer('video')">▷ ভিডিও</button><button class="action" onclick="openComposer('feeling')">☺ অনুভূতি</button></div>
 </section>
-
-<main id="home">
-
-<div class="card">
-<h3>🌟 Stories</h3>
-<div class="stories">
-<div class="story"><div class="circle"><div>😀</div></div><small>Your Story</small></div>
-<div class="story"><div class="circle"><div>😎</div></div><small>Alex</small></div>
-<div class="story"><div class="circle"><div>😊</div></div><small>Sarah</small></div>
-<div class="story"><div class="circle"><div>🤩</div></div><small>David</small></div>
-<div class="story"><div class="circle"><div>🥳</div></div><small>Emma</small></div>
-</div>
-</div>
-
-<div class="card">
-<h3>✍️ Create a Post</h3>
-<textarea id="postText" rows="3" placeholder="What's happening today?"></textarea>
-<br><br>
-<button onclick="addPost()">Publish Post 🚀</button>
-</div>
-
 <div id="feed">
-<div class="card post">
-<h3>👤 Friendora Official</h3>
-<p>Welcome to Friendora! Your social world starts here. 💜</p>
-<div class="actions">
-<button onclick="like(this)">❤️ Like 0</button>
-<button onclick="comment(this)">💬 Comment</button>
-<button onclick="sharePost(this)">↗ Share</button>
-</div>
-</div>
-</div>
-
-<section id="videos" class="card">
-<h2>🎬 Video World</h2>
-<div class="video">▶️<br>Welcome to Friendora Videos</div>
-<p>Discover amazing videos and creators!</p>
-</section>
-
-<section id="profile" class="card profile">
-<div class="avatar">👤</div>
-<h2>My Profile</h2>
-<p>Welcome to your Friendora profile!</p>
-</section>
-
+<article class="card post" data-text="friendora welcome social world">
+<div class="posttop"><div class="avatar">F</div><div><strong>Friendora Official</strong><span class="muted">প্রথম পোস্ট · Public</span></div><button class="dots" onclick="showToast('Post options: Save / Report (demo)')">···</button></div>
+<p class="posttext">Friendora-তে স্বাগতম! তোমার বন্ধুদের সঙ্গে মুহূর্ত, গল্প আর আনন্দ ভাগ করে নাও। 💜</p>
+<div class="postvisual">YOUR SOCIAL<br>WORLD ✦</div><div class="counts"><span>♡ 12 reactions</span><span>3 comments · 2 shares</span></div>
+<div class="postactions"><button class="action" onclick="react(this)">♡ React</button><button class="action" onclick="focusComment(this)">▤ Comment</button><button class="action" onclick="share(this)">↗ Share</button><button class="action" onclick="savePost(this)">♧ Save</button></div><div class="commentlist"></div><div class="commentbox"><input placeholder="একটি মন্তব্য লিখুন..." onkeydown="if(event.key==='Enter')addComment(this)"><button class="secondary" onclick="addComment(this.previousElementSibling)">Send</button></div>
+</article>
+</div><div id="feedEmpty">কোনো পোস্ট পাওয়া যায়নি।</div>
 </main>
-
+<aside class="side rightside">
+<section class="card"><h3 class="sectiontitle">♧ Friend suggestions</h3>
+<div class="suggest"><div class="avatar">😎</div><div><strong>Rafi Hasan</strong><div class="muted">২ জন mutual friend</div></div><button onclick="addFriend(this)">Add</button></div>
+<div class="suggest"><div class="avatar">🌻</div><div><strong>Nila Akter</strong><div class="muted">৫ জন mutual friend</div></div><button onclick="addFriend(this)">Add</button></div>
+<div class="suggest"><div class="avatar">🎧</div><div><strong>Sam Roy</strong><div class="muted">১ জন mutual friend</div></div><button onclick="addFriend(this)">Add</button></div>
+</section>
+<section class="card rightbox"><h3 class="sectiontitle">◉ Contacts</h3><p><span class="online"></span>Rafi Hasan</p><p><span class="online"></span>Nila Akter</p><p><span class="online"></span>Sam Roy</p><p><span class="online"></span>Mimi Khan</p></section>
+<section class="card rightbox">Friendora Demo · UI preview<br><br>পোস্ট, React, Comment, Share ও Search এই ব্রাউজারেই কাজ করে।</section>
+</aside>
+</div>
+<div class="modalback" id="modalback" onclick="if(event.target===this)closeComposer()"><div class="modal"><h3>✦ নতুন পোস্ট</h3><textarea id="postBody" placeholder="তোমার পোস্ট লিখো..."></textarea><p class="muted" id="postMode">Friends-এর সঙ্গে শেয়ার করো</p><div style="display:flex;justify-content:flex-end;gap:8px"><button class="secondary" onclick="closeComposer()">Cancel</button><button class="primary" onclick="publishPost()">Publish</button></div></div></div>
+<div class="toast" id="toast"></div>
 <script>
-function addPost(){
-const input=document.getElementById('postText');
-const text=input.value.trim();
-
-if(!text){
-alert('Write something first!');
-return;
-}
-
-const post=document.createElement('div');
-post.className='card post';
-
-const heading=document.createElement('h3');
-heading.textContent='👤 Friendora User';
-
-const paragraph=document.createElement('p');
-paragraph.textContent=text;
-
-const actions=document.createElement('div');
-actions.className='actions';
-actions.innerHTML=
-'<button onclick="like(this)">❤️ Like 0</button>'+
-'<button onclick="comment(this)">💬 Comment</button>'+
-'<button onclick="sharePost(this)">↗ Share</button>';
-
-post.append(heading,paragraph,actions);
-document.getElementById('feed').prepend(post);
-input.value='';
-}
-
-function like(button){
-let count=Number(button.dataset.count||0)+1;
-button.dataset.count=count;
-button.textContent='❤️ Like '+count;
-}
-
-function comment(button){
-const value=prompt('Write your comment:');
-if(value && value.trim()){
-const p=document.createElement('p');
-p.textContent='💬 '+value.trim();
-button.closest('.post').appendChild(p);
-}
-}
-
-function sharePost(button){
-const text=button.closest('.post').querySelector('p').textContent;
-
-if(navigator.share){
-navigator.share({title:'Friendora',text:text}).catch(()=>{});
-}else if(navigator.clipboard){
-navigator.clipboard.writeText(text).then(()=>alert('Copied!'));
-}else{
-alert('Sharing is not supported here.');
-}
-}
-
-function searchPosts(){
-const query=document.getElementById('search').value.toLowerCase();
-
-document.querySelectorAll('.post').forEach(post=>{
-post.style.display=
-post.innerText.toLowerCase().includes(query)?'block':'none';
-});
-}
+let composerMode='text';
+function showToast(text){const t=document.getElementById('toast');t.textContent=text;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2300)}
+function openComposer(mode='text'){composerMode=mode;document.getElementById('postMode').textContent=mode==='photo'?'ছবির পোস্ট (এই ডেমোতে ছবি আপলোড যুক্ত নয়)':mode==='video'?'ভিডিও পোস্ট (এই ডেমোতে ভিডিও আপলোড যুক্ত নয়)':mode==='feeling'?'অনুভূতি শেয়ার করো':'Friends-এর সঙ্গে শেয়ার করো';document.getElementById('modalback').style.display='flex';document.getElementById('postBody').focus()}
+function closeComposer(){document.getElementById('modalback').style.display='none'}
+function publishPost(){const text=document.getElementById('postBody').value.trim();if(!text){showToast('আগে পোস্ট লিখো');return}const article=document.createElement('article');article.className='card post';article.dataset.text=text.toLowerCase();article.innerHTML='<div class="posttop"><div class="avatar">F</div><div><strong>তুমি · Friendora User</strong><span class="muted">এখনই · Public</span></div><button class="dots" onclick="showToast(\\'Post options demo\\')">···</button></div><p class="posttext"></p><div class="counts"><span>♡ 0 reactions</span><span>0 comments · 0 shares</span></div><div class="postactions"><button class="action" onclick="react(this)">♡ React</button><button class="action" onclick="focusComment(this)">▤ Comment</button><button class="action" onclick="share(this)">↗ Share</button><button class="action" onclick="savePost(this)">♧ Save</button></div><div class="commentlist"></div><div class="commentbox"><input placeholder="একটি মন্তব্য লিখুন..." onkeydown="if(event.key===\\'Enter\\')addComment(this)"><button class="secondary" onclick="addComment(this.previousElementSibling)">Send</button></div>';article.querySelector('.posttext').textContent=text;if(composerMode==='photo')article.querySelector('.posttext').textContent='▧ ছবি পোস্ট (ডেমো)\\n'+text;if(composerMode==='video')article.querySelector('.posttext').textContent='▷ ভিডিও পোস্ট (ডেমো)\\n'+text;if(composerMode==='feeling')article.querySelector('.posttext').textContent='☺ অনুভূতি: '+text;document.getElementById('feed').prepend(article);document.getElementById('postBody').value='';closeComposer();filterPosts();showToast('পোস্ট প্রকাশ হয়েছে!')}
+function react(btn){btn.textContent=btn.dataset.liked?'♡ React':'♥ Liked';btn.dataset.liked=btn.dataset.liked?'':'1';showToast(btn.dataset.liked?'Reaction added':'Reaction removed')}
+function focusComment(btn){btn.closest('.post').querySelector('.commentbox input').focus()}
+function addComment(input){const text=input.value.trim();if(!text)return;const p=document.createElement('p');p.textContent='F You: '+text;input.closest('.post').querySelector('.commentlist').appendChild(p);input.value=''}
+function share(btn){const text=btn.closest('.post').querySelector('.posttext').textContent;if(navigator.share)navigator.share({title:'Friendora',text}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>showToast('Post text copied'));else showToast('Share not supported')}
+function savePost(btn){btn.textContent=btn.dataset.saved?'♧ Save':'✓ Saved';btn.dataset.saved=btn.dataset.saved?'':'1';showToast(btn.dataset.saved?'Post saved':'Removed from saved')}
+function addFriend(btn){btn.textContent=btn.dataset.added?'Add':'Requested';btn.dataset.added=btn.dataset.added?'':'1';showToast(btn.dataset.added?'Friend request sent':'Request cancelled')}
+function filterPosts(){const q=document.getElementById('searchInput').value.toLowerCase();let count=0;document.querySelectorAll('.post').forEach(p=>{const match=(p.dataset.text||p.innerText).toLowerCase().includes(q);p.style.display=match?'block':'none';if(match)count++});document.getElementById('feedEmpty').style.display=count?'none':'block'}
+function toggleTheme(){const dark=document.body.dataset.dark==='1';document.body.dataset.dark=dark?'':'1';if(!dark){document.documentElement.style.setProperty('--bg','#151722');document.documentElement.style.setProperty('--card','#202331');document.documentElement.style.setProperty('--text','#f2f3fa');document.documentElement.style.setProperty('--muted','#a7aec0');document.documentElement.style.setProperty('--line','#33384a');document.documentElement.style.setProperty('--soft','#34304f')}else{['--bg','--card','--text','--muted','--line','--soft'].forEach((v,i)=>document.documentElement.style.removeProperty(v))}showToast(dark?'Light theme':'Dark theme')}
 </script>
-
-<!-- FIREBASE AUTHENTICATION -->
-
-<script type="module">
-
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-
-import {
-getAuth,
-createUserWithEmailAndPassword,
-signInWithEmailAndPassword,
-signOut,
-onAuthStateChanged
-} from
-"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-
-const firebaseConfig = {
-apiKey: "AIzaSyCTN1gwSCWnHz41LyRMyQrTW_mHriITqwc",
-authDomain: "friendora-71c78.firebaseapp.com",
-projectId: "friendora-71c78",
-storageBucket: "friendora-71c78.firebasestorage.app",
-messagingSenderId: "1089638307515",
-appId: "1:1089638307515:web:a20fdbb77672eafdc8bb9e",
-measurementId: "G-889NMMZJFW"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-
-const message = document.getElementById('authMessage');
-const authForms = document.getElementById('authForms');
-const userPanel = document.getElementById('userPanel');
-
-document.getElementById('signupBtn').addEventListener('click',async()=>{
-const email=document.getElementById('signupEmail').value.trim();
-const password=document.getElementById('signupPassword').value;
-
-try{
-message.textContent='Creating your account...';
-
-await createUserWithEmailAndPassword(auth,email,password);
-
-message.textContent='Account created successfully! 💜';
-
-}catch(error){
-message.textContent=error.message;
-}
-});
-
-document.getElementById('loginBtn').addEventListener('click',async()=>{
-const email=document.getElementById('loginEmail').value.trim();
-const password=document.getElementById('loginPassword').value;
-
-try{
-message.textContent='Logging in...';
-
-await signInWithEmailAndPassword(auth,email,password);
-
-message.textContent='Welcome back to Friendora! 💜';
-
-}catch(error){
-message.textContent=error.message;
-}
-});
-
-document.getElementById('logoutBtn').addEventListener('click',async()=>{
-try{
-await signOut(auth);
-message.textContent='You have logged out successfully.';
-}catch(error){
-message.textContent=error.message;
-}
-});
-
-onAuthStateChanged(auth,(user)=>{
-if(user){
-authForms.classList.add('hidden');
-userPanel.style.display='block';
-document.getElementById('userEmail').textContent=
-'Logged in as: '+user.email;
-}else{
-authForms.classList.remove('hidden');
-userPanel.style.display='none';
-}
-});
-
-</script>
-
 </body>
-</html>
+</html>'''
+path = "/mnt/data/friendora_social_world_new.html"
+with open(path, "w", encoding="utf-8") as f:
+    f.write(html)
+print(path)
