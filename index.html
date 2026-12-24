@@ -723,5 +723,123 @@ document.getElementById("privacy").value=state.privacy||"Public";
 renderStories();renderFeed();renderFriends();renderChats();
 renderNotifications();renderGroups();renderContacts();renderReels();renderProfile();
 </script>
+<script>
+/* ===== Friendora সংশোধন: </body> এর ঠিক উপরে বসাও ===== */
+
+/* ১. বড় ফাইল সেভ রাখতে IndexedDB */
+const dbReady=new Promise((ok,no)=>{
+ const r=indexedDB.open("friendora_db",1);
+ r.onupgradeneeded=()=>r.result.createObjectStore("data");
+ r.onsuccess=()=>ok(r.result);
+ r.onerror=()=>no(r.error);
+});
+function saveFailed(){alert("সেভ হয়নি। ব্রাউজারের স্টোরেজ পরীক্ষা করো।");}
+save=function(){
+ dbReady.then(db=>{
+  const t=db.transaction("data","readwrite");
+  t.objectStore("data").put({state,me},key);
+  t.onabort=saveFailed;
+ }).catch(saveFailed);
+};
+
+/* ২. মেনুর রং */
+const oldGo=go;
+go=function(id){
+ oldGo(id);
+ document.querySelectorAll(".nav").forEach(b=>
+  b.classList.toggle("active",b.getAttribute("onclick")===`go('${id}')`));
+};
+
+/* ৩. কভার ফটো */
+const oldProfile=renderProfile;
+renderProfile=function(){
+ oldProfile();
+ document.getElementById("coverPhoto").hidden=!me.cover;
+};
+
+/* ৪. রিঅ্যাকশন দেখানো + শেয়ার লিংক */
+const oldFeed=renderFeed;
+renderFeed=function(){
+ oldFeed();
+ const q=(document.getElementById("search").value||"").toLowerCase();
+ const posts=state.posts.filter(p=>(p.text+" "+p.name).toLowerCase().includes(q));
+ const cards=document.getElementById("feed").children;
+ posts.forEach((p,i)=>{
+  cards[i].id="post-"+p.id;
+  const r=Object.values(p.reactions||{}).join(" ");
+  if(r)cards[i].querySelector(".stats span").append(" · "+r);
+ });
+};
+
+/* ৫. স্টোরি খোলা */
+const viewer=document.createElement("div");
+viewer.className="modal";
+viewer.onclick=e=>{if(e.target===viewer){viewer.classList.remove("show");viewer.innerHTML="";}};
+document.body.appendChild(viewer);
+const oldStories=renderStories;
+renderStories=function(){
+ oldStories();
+ document.querySelectorAll("#stories .story:not(.add)").forEach((div,i)=>{
+  const s=state.stories[i];
+  div.onclick=()=>{
+   const m=document.createElement(s.type.startsWith("video/")?"video":"img");
+   m.src=s.media;m.controls=true;
+   m.style.cssText="max-width:100%;max-height:90vh";
+   viewer.replaceChildren(m);viewer.classList.add("show");
+  };
+ });
+};
+
+/* ৬. ভিডিও আপলোড শুধু Profile থেকে */
+["postFile","storyFile"].forEach(id=>{
+ const input=document.getElementById(id);
+ input.accept="image/*";
+ input.addEventListener("change",e=>{
+  const f=input.files[0];
+  if(f&&!f.type.startsWith("image/")){
+   e.stopImmediatePropagation();
+   input.value="";
+   toast("ভিডিও আপলোড করতে Profile-এ যাও।");
+  }
+ },true);
+});
+document.querySelector("#postFile + .between span").textContent="📷 Photo";
+const reelInput=document.querySelector('#Reels input[type="file"]');
+const title=document.createElement("h3");
+title.textContent="🎬 ভিডিও আপলোড (৮ MB পর্যন্ত)";
+document.querySelector("#Profile .card").append(title,reelInput);
+const goBtn=document.createElement("button");
+goBtn.className="primary";
+goBtn.textContent="ভিডিও আপলোড করতে Profile-এ যাও";
+goBtn.onclick=()=>go("Profile");
+document.getElementById("reelFeed").before(goBtn);
+
+/* ৭. রিসেট */
+resetDemo=function(){
+ if(!confirm("Reset all Friendora demo data?"))return;
+ dbReady.then(db=>{
+  const t=db.transaction("data","readwrite");
+  t.objectStore("data").delete(key);
+  t.oncomplete=()=>{localStorage.removeItem(key);location.reload();};
+ });
+};
+
+/* সেভ করা ডেটা ফিরিয়ে আনা */
+function showAll(){
+ document.body.classList.toggle("dark",state.dark);
+ document.getElementById("privacy").value=state.privacy||"Public";
+ renderStories();renderFeed();renderFriends();renderChats();
+ renderNotifications();renderGroups();renderReels();renderProfile();
+ if(location.hash.startsWith("#post-"))
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+dbReady.then(db=>{
+ const r=db.transaction("data").objectStore("data").get(key);
+ r.onsuccess=()=>{
+  if(r.result){state=r.result.state;me=r.result.me;}else save();
+  showAll();
+ };
+}).catch(showAll);
+</script>
 </body>
 </html>
