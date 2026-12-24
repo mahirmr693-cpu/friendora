@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Friendora - Social World</title>
-
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 
 <style>
@@ -21,7 +20,6 @@ button:hover{filter:brightness(.94)}
 .layout{display:grid;grid-template-columns:230px minmax(300px,650px) 230px;gap:20px;max-width:1200px;margin:20px auto;padding:0 12px}
 .card{background:var(--card);border-radius:12px;padding:15px;margin-bottom:15px}
 .side button{display:block;width:100%;text-align:left;margin:5px 0;background:transparent;font-size:15px}
-.side button.active{background:#1877f222;color:var(--blue)}
 .story-list{display:flex;gap:10px;overflow:auto}
 .story{min-width:90px;height:135px;border-radius:12px;background:linear-gradient(140deg,#1877f2,#9b59b6);color:white;display:flex;align-items:end;padding:9px;font-weight:bold}
 .avatar{width:40px;height:40px;border-radius:50%;background:#dbeafe;display:inline-flex;align-items:center;justify-content:center;font-size:22px;object-fit:cover}
@@ -40,6 +38,8 @@ footer{text-align:center;color:var(--muted);padding:20px}
 #googleButton{margin:12px 0}
 .user-area{display:flex;align-items:center;gap:8px}
 .user-area img{width:35px;height:35px;border-radius:50%}
+.user-area span{font-weight:bold;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
 @media(max-width:850px){.layout{grid-template-columns:1fr;max-width:650px}.left,.right{display:none}.search{width:130px}}
 @media(max-width:420px){header{padding:8px}.logo{font-size:19px}.search{width:105px}}
 </style>
@@ -50,9 +50,7 @@ footer{text-align:center;color:var(--muted);padding:20px}
 <header>
 <div class="logo">🌐 Friendora</div>
 <input class="search" id="search" placeholder="🔍 Search..." oninput="searchPosts()">
-<div id="authArea">
-<div id="googleButton"></div>
-</div>
+<div id="authArea"><div id="googleButton"></div></div>
 <button onclick="toggleDark()">🌙</button>
 </header>
 
@@ -158,8 +156,12 @@ footer{text-align:center;color:var(--muted);padding:20px}
 <img id="profileAvatar" class="avatar" style="width:90px;height:90px" alt="Profile" src="https://www.gravatar.com/avatar/?d=mp">
 <h2 id="profileName">Friendora User</h2>
 <p id="profileEmail">Sign in with Google to see your profile.</p>
-<input id="username" placeholder="Your name">
-<button class="primary" onclick="saveProfile()">Save Profile</button>
+<label for="username">Display name</label><br>
+<input id="username" placeholder="Your name" maxlength="60">
+<div class="profile-actions">
+<button class="primary" onclick="saveProfile()">✏️ Save Profile</button>
+<button onclick="resetProfileName()">↩️ Reset Google Name</button>
+</div>
 </div>
 </section>
 
@@ -169,7 +171,7 @@ footer{text-align:center;color:var(--muted);padding:20px}
 <button onclick="toggleDark()">🌙 Toggle Dark Mode</button>
 <p>Friendora Social World</p>
 <p>Version 2.0</p>
-<button onclick="logout()" id="logoutButton" class="hidden">Sign Out</button>
+<button onclick="logout()" id="logoutButton" class="hidden">🚪 Sign Out</button>
 </div>
 </section>
 
@@ -189,12 +191,36 @@ footer{text-align:center;color:var(--muted);padding:20px}
 <footer>© 2026 Friendora · Social World</footer>
 
 <script>
-// IMPORTANT: Replace this with your NEW OAuth Web Client ID.
+
+// Google OAuth Client ID
 const GOOGLE_CLIENT_ID = "1089638307515-6fesa4odu3ciliobp9cipaq52hvdh7ru.apps.googleusercontent.com";
 
 let currentUser = null;
+const USER_STORAGE_KEY = "friendora_user_profile_v1";
+
+// Restore saved browser profile
+function restoreLoginState(){
+ try{
+  const saved = localStorage.getItem(USER_STORAGE_KEY);
+  if(saved){
+   const user = JSON.parse(saved);
+   if(user && user.email && user.name){
+    currentUser = {
+     name: String(user.name),
+     displayName: String(user.displayName || user.name),
+     email: String(user.email),
+     picture: String(user.picture || "")
+    };
+    updateUserUI();
+   }
+  }
+ }catch(error){
+  localStorage.removeItem(USER_STORAGE_KEY);
+ }
+}
 
 function initializeGoogle(){
+ if(currentUser) return;
  if(!window.google || !google.accounts){
    setTimeout(initializeGoogle,500);
    return;
@@ -202,7 +228,8 @@ function initializeGoogle(){
 
  google.accounts.id.initialize({
    client_id: GOOGLE_CLIENT_ID,
-   callback: handleGoogleLogin
+   callback: handleGoogleLogin,
+   auto_select: false
  });
 
  google.accounts.id.renderButton(
@@ -218,14 +245,22 @@ function handleGoogleLogin(response){
 
    currentUser = {
      name:payload.name || "Friendora User",
+     displayName:payload.name || "Friendora User",
      email:payload.email || "",
      picture:payload.picture || ""
    };
 
+   if(!currentUser.email){
+    currentUser=null;
+    alert("Google account email was not received. Please try again.");
+    return;
+   }
+
+   localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(currentUser));
    updateUserUI();
- }catch(error){
+  }catch(error){
    alert("Google login could not be completed.");
- }
+  }
 }
 
 function updateUserUI(){
@@ -234,17 +269,18 @@ function updateUserUI(){
  document.getElementById("authArea").innerHTML = `
  <div class="user-area">
  <img src="${escapeHTML(currentUser.picture)}" alt="Profile">
- <span>${escapeHTML(currentUser.name)}</span>
- <button onclick="logout()">Logout</button>
+ <span>${escapeHTML(currentUser.displayName || currentUser.name)}</span>
+ <button onclick="show('Profile')">Profile</button>
+ <button onclick="logout()">Sign Out</button>
  </div>`;
 
- document.getElementById("profileName").textContent=currentUser.name;
+ document.getElementById("profileName").textContent=currentUser.displayName || currentUser.name;
  document.getElementById("profileEmail").textContent=currentUser.email;
- document.getElementById("username").value=currentUser.name;
+ document.getElementById("username").value=currentUser.displayName || currentUser.name;
 
  document.getElementById("postAvatar").src=currentUser.picture;
  document.getElementById("profileAvatar").src=currentUser.picture;
- document.getElementById("postPrompt").textContent=currentUser.name;
+ document.getElementById("postPrompt").textContent=currentUser.displayName || currentUser.name;
  document.getElementById("logoutButton").classList.remove("hidden");
 }
 
@@ -258,14 +294,19 @@ function logout(){
  if(window.google && google.accounts){
    google.accounts.id.disableAutoSelect();
  }
+
  currentUser=null;
+ localStorage.removeItem(USER_STORAGE_KEY);
+
  document.getElementById("authArea").innerHTML='<div id="googleButton"></div>';
  document.getElementById("profileName").textContent="Friendora User";
+ document.getElementById("username").value="";
  document.getElementById("profileEmail").textContent="Sign in with Google to see your profile.";
  document.getElementById("profileAvatar").src="https://www.gravatar.com/avatar/?d=mp";
  document.getElementById("postAvatar").src="https://www.gravatar.com/avatar/?d=mp";
  document.getElementById("postPrompt").textContent="What's on your mind?";
  document.getElementById("logoutButton").classList.add("hidden");
+
  initializeGoogle();
 }
 
@@ -275,7 +316,9 @@ function show(name){
  window.scrollTo(0,0);
 }
 
-function toggleDark(){document.body.classList.toggle("dark")}
+function toggleDark(){
+ document.body.classList.toggle("dark");
+}
 
 function like(btn){
  btn.classList.toggle("liked");
@@ -322,7 +365,7 @@ function createPost(){
  card.className="card post";
 
  let header=document.createElement("b");
- header.textContent="👤 "+currentUser.name;
+ header.textContent="👤 "+(currentUser.displayName || currentUser.name);
  card.appendChild(header);
 
  if(text){
@@ -380,16 +423,43 @@ function createGroup(){
 }
 
 function saveProfile(){
- let name=document.getElementById("username").value.trim();
- if(name){
-  document.getElementById("profileName").textContent=name;
-  document.getElementById("postPrompt").textContent=name;
-  alert("Profile name updated on this page!");
+ if(!currentUser){
+  alert("Please sign in with Google first.");
+  return;
  }
+
+ let name=document.getElementById("username").value.trim();
+
+ if(!name){
+  alert("Please enter a display name.");
+  return;
+ }
+
+ currentUser.displayName=name;
+ localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(currentUser));
+ updateUserUI();
+
+ alert("Your Friendora display name has been saved in this browser.");
 }
 
-window.addEventListener("load",initializeGoogle);
-</script>
+function resetProfileName(){
+ if(!currentUser){
+  alert("Please sign in with Google first.");
+  return;
+ }
 
+ currentUser.displayName=currentUser.name;
+ localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(currentUser));
+ updateUserUI();
+
+ alert("Your Google account name has been restored.");
+}
+
+window.addEventListener("load",()=>{
+ restoreLoginState();
+ initializeGoogle();
+});
+
+</script>
 </body>
 </html>
