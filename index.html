@@ -862,5 +862,93 @@ const videoTitle=document.createElement("h3");
 videoTitle.textContent="🎬 ভিডিও আপলোড";
 document.querySelector("#Profile .card").append(videoTitle,videoInput);
 </script>
+<script>
+/* YouTube-এর মতো ভিডিও আপলোড: friendora-fix কোডের নিচে বসাও */
+(function(){
+/* আগের সাধারণ আপলোড বাটন সরানো */
+const old=document.querySelector('input[accept="video/*"]');
+if(old){
+ if(old.previousElementSibling?.tagName==="H3")old.previousElementSibling.remove();
+ old.remove();
+}
+const openBtn=document.createElement("button");
+openBtn.className="primary";
+openBtn.textContent="⬆️ ভিডিও আপলোড";
+document.getElementById("profileBioText").after(openBtn,document.createElement("br"),document.createElement("br"));
+
+const box=document.createElement("div");
+box.className="modal";
+box.innerHTML=`<div class="modalbox">
+ <div class="between"><h2>ভিডিও আপলোড</h2><button class="secondary" id="ytClose">✕</button></div>
+ <label id="ytDrop" style="display:block;text-align:center;padding:40px 10px;border:2px dashed var(--line);border-radius:12px;cursor:pointer">
+  <div style="font-size:50px">⬆️</div>
+  <p>ভিডিও টেনে এনে ছাড়ো, অথবা</p>
+  <span class="primary">ফাইল বেছে নাও</span>
+  <input id="ytFile" type="file" accept="video/*" hidden>
+ </label>
+ <div id="ytForm" hidden>
+  <video id="ytPreview" class="reelvideo" style="max-height:220px" controls></video>
+  <progress id="ytBar" max="100" value="0" style="width:100%"></progress>
+  <div class="muted" id="ytStatus"></div>
+  <input id="ytTitle" class="field" maxlength="100" placeholder="টাইটেল (দিতেই হবে)">
+  <textarea id="ytDesc" class="field" placeholder="বিবরণ"></textarea>
+  <button class="primary" id="ytPublish" disabled>পাবলিশ</button>
+ </div>
+</div>`;
+document.body.appendChild(box);
+const $=id=>document.getElementById(id);
+let media="",reader=null;
+
+function reset(){
+ if(reader&&reader.readyState===1)reader.abort();
+ media="";$("ytFile").value="";$("ytTitle").value="";$("ytDesc").value="";
+ $("ytPreview").removeAttribute("src");
+ $("ytForm").hidden=true;$("ytDrop").style.display="block";
+ $("ytPublish").disabled=true;
+}
+function pick(file){
+ if(!file)return;
+ if(!file.type.startsWith("video/")){toast("শুধু ভিডিও দাও।");return;}
+ if(file.size>8*1024*1024){toast("ভিডিও ৮ MB-এর ছোট হতে হবে।");return;}
+ $("ytDrop").style.display="none";$("ytForm").hidden=false;
+ $("ytTitle").value=file.name.replace(/\.[^.]+$/,"").slice(0,100);
+ $("ytBar").value=0;$("ytStatus").textContent="ফাইল পড়া হচ্ছে...";
+ reader=new FileReader();
+ reader.onprogress=e=>{if(e.lengthComputable)$("ytBar").value=e.loaded/e.total*100;};
+ reader.onload=()=>{
+  media=reader.result;$("ytPreview").src=media;$("ytBar").value=100;
+  $("ytStatus").textContent="✅ ভিডিও তৈরি, এবার পাবলিশ করো";
+  $("ytPublish").disabled=false;
+ };
+ reader.readAsDataURL(file);
+}
+openBtn.onclick=()=>{reset();box.classList.add("show");};
+$("ytClose").onclick=()=>{reset();box.classList.remove("show");};
+$("ytFile").onchange=e=>pick(e.target.files[0]);
+$("ytDrop").ondragover=e=>e.preventDefault();
+$("ytDrop").ondrop=e=>{e.preventDefault();pick(e.dataTransfer.files[0]);};
+$("ytPublish").onclick=()=>{
+ const title=$("ytTitle").value.trim();
+ if(!title){toast("টাইটেল লেখো।");return;}
+ state.reels.unshift({id:"v"+Date.now(),name:me.name,media,likes:[],
+  title,desc:$("ytDesc").value.trim()});
+ save();renderReels();$("ytClose").click();go("Reels");toast("ভিডিও পাবলিশ হয়েছে!");
+};
+
+/* Reels-এ টাইটেল ও বিবরণ দেখানো */
+const oldReels=renderReels;
+renderReels=function(){
+ oldReels();
+ const cards=$("reelFeed").children;
+ state.reels.forEach((r,i)=>{
+  if(!r.title)return;
+  const h=document.createElement("h3"),p=document.createElement("p");
+  h.textContent=r.title;p.textContent=r.desc;p.className="muted";
+  cards[i].prepend(h,p);
+ });
+};
+renderReels();
+})();
+</script>
 </body>
 </html>
