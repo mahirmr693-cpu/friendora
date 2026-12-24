@@ -841,5 +841,26 @@ dbReady.then(db=>{
  };
 }).catch(showAll);
 </script>
+<script>
+// পোস্ট ও স্টোরিতে শুধু ছবি যাবে
+["postFile","storyFile"].forEach(id=>{
+ const input=document.getElementById(id);
+ input.accept="image/*";
+ input.addEventListener("change",e=>{
+  const f=input.files[0];
+  if(f&&!f.type.startsWith("image/")){
+   e.stopImmediatePropagation();
+   input.value="";
+   toast("ভিডিও আপলোড করতে Profile-এ যাও।");
+  }
+ },true);
+});
+
+// ভিডিও আপলোডের বাটন Reels থেকে Profile-এ যাবে
+const videoInput=document.querySelector('#Reels input[type="file"]');
+const videoTitle=document.createElement("h3");
+videoTitle.textContent="🎬 ভিডিও আপলোড";
+document.querySelector("#Profile .card").append(videoTitle,videoInput);
+</script>
 </body>
 </html>
